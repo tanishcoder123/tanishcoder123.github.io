@@ -1,628 +1,852 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tanish Kumar | Web Developer</title>
 
-  <title>Tanish Kumar | Web Developer Portfolio</title>
-  <link rel="icon" type="image/png" href="favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 
-  <meta name="description" content="Tanish Kumar is a beginner web developer passionate about creating modern and responsive websites using HTML, CSS, JavaScript, and Python. Explore my portfolio, coding journey, skills, and projects.">
-  <meta name="google-site-verification" content="19z70x2tGEb4Peuv_PqzaaKFU6x-ZKzpWAxnfp8On6Q" />
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 
-  <!-- Open Graph (link share karne par preview) -->
-  <meta property="og:title" content="Tanish Kumar | Web Developer Portfolio">
-  <meta property="og:description" content="Beginner web developer building responsive websites with HTML, CSS, JavaScript, and Python.">
-  <meta property="og:type" content="website">
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    scroll-behavior:smooth;
+}
 
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+:root{
+    --bg:#000021;
+    --card:#0c0c35;
+    --purple:#aa6be4;
+    --text:#ffffff;
+    --muted:#b5b5c9;
+    --border:rgba(170,107,228,.25);
+}
 
-  <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
+body{
+    font-family:'Poppins',sans-serif;
+    background:var(--bg);
+    color:var(--text);
+    overflow-x:hidden;
+}
+
+a{
+    text-decoration:none;
+    color:inherit;
+}
+
+header{
+    position:sticky;
+    top:0;
+    z-index:1000;
+    background:rgba(7,7,35,.95);
+    backdrop-filter:blur(12px);
+    border-bottom:1px solid var(--border);
+}
+
+.navbar{
+    max-width:1150px;
+    margin:auto;
+    padding:18px 25px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+}
+
+.logo{
+    font-size:24px;
+    font-weight:700;
+}
+
+.logo span{
+    color:var(--purple);
+}
+
+.nav-links{
+    display:flex;
+    gap:25px;
+}
+
+.nav-links a{
+    font-size:14px;
+    transition:.3s;
+}
+
+.nav-links a:hover{
+    color:var(--purple);
+}
+
+.menu-btn{
+    display:none;
+    background:none;
+    border:none;
+    color:white;
+    font-size:23px;
+    cursor:pointer;
+}
+
+.container{
+    max-width:1100px;
+    margin:auto;
+    padding:80px 25px;
+}
+
+.hero{
+    min-height:85vh;
+    display:flex;
+    align-items:center;
+}
+
+.hero-content{
+    max-width:750px;
+}
+
+.tag{
+    color:var(--purple);
+    font-size:14px;
+    letter-spacing:2px;
+}
+
+.hero h1{
+    font-family:'Playfair Display',serif;
+    font-size:clamp(38px,7vw,75px);
+    margin:18px 0;
+}
+
+.hero h1 span{
+    color:var(--purple);
+}
+
+.hero p{
+    color:var(--muted);
+    line-height:1.9;
+    max-width:600px;
+}
+
+.buttons{
+    display:flex;
+    gap:15px;
+    margin-top:30px;
+    flex-wrap:wrap;
+}
+
+.btn{
+    padding:12px 22px;
+    border:1px solid var(--purple);
+    border-radius:8px;
+    color:white;
+    background:transparent;
+    display:inline-block;
+    transition:.3s;
+    cursor:pointer;
+}
+
+.btn:hover{
+    background:var(--purple);
+    transform:translateY(-3px);
+}
+
+.section-title{
+    font-size:35px;
+    margin-bottom:12px;
+}
+
+.section-title span{
+    color:var(--purple);
+}
+
+.section-subtitle{
+    color:var(--muted);
+    margin-bottom:35px;
+}
+
+.about-box{
+    border:1px solid var(--border);
+    background:var(--card);
+    padding:30px;
+    border-radius:16px;
+    line-height:1.9;
+    color:var(--muted);
+}
+
+.about-box strong{
+    color:white;
+}
+
+.skills-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(140px,1fr));
+    gap:18px;
+}
+
+.skill{
+    border:1px solid var(--border);
+    background:var(--card);
+    padding:22px;
+    text-align:center;
+    border-radius:12px;
+    transition:.3s;
+}
+
+.skill:hover{
+    transform:translateY(-5px);
+    border-color:var(--purple);
+}
+
+.skill i{
+    font-size:30px;
+    color:var(--purple);
+    margin-bottom:12px;
+}
+
+.skill h3{
+    font-size:15px;
+}
+
+.project-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+    gap:22px;
+}
+
+.project{
+    padding:25px;
+    border:1px solid var(--border);
+    background:var(--card);
+    border-radius:14px;
+    transition:.3s;
+}
+
+.project:hover{
+    transform:translateY(-5px);
+    border-color:var(--purple);
+}
+
+.project i{
+    font-size:28px;
+    color:var(--purple);
+    margin-bottom:15px;
+}
+
+.project h3{
+    margin-bottom:10px;
+}
+
+.project p{
+    font-size:14px;
+    color:var(--muted);
+    line-height:1.8;
+}
+
+.project .btn{
+    margin-top:18px;
+    font-size:13px;
+}
+
+.contact-section{
+    border:1px solid var(--border);
+    border-radius:18px;
+    background:var(--card);
+    padding:30px;
+}
+
+.contact-form{
+    display:grid;
+    gap:18px;
+}
+
+.input-group{
+    display:grid;
+    gap:8px;
+}
+
+.input-group label{
+    font-size:14px;
+    color:#ddd;
+}
+
+.input-group input,
+.input-group textarea{
+    width:100%;
+    padding:14px;
+    border:1px solid rgba(170,107,228,.35);
+    background:#05051f;
+    border-radius:8px;
+    color:white;
+    font-family:inherit;
+    outline:none;
+    transition:.3s;
+}
+
+.input-group input:focus,
+.input-group textarea:focus{
+    border-color:var(--purple);
+    box-shadow:0 0 0 3px rgba(170,107,228,.12);
+}
+
+.input-group textarea{
+    min-height:130px;
+    resize:vertical;
+}
+
+input[type="date"]{
+    color-scheme:dark;
+}
+
+.submit-btn{
+    width:100%;
+    padding:14px;
+    border:1px solid var(--purple);
+    background:transparent;
+    color:white;
+    border-radius:8px;
+    font-family:inherit;
+    font-size:15px;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.submit-btn:hover{
+    background:var(--purple);
+    transform:translateY(-2px);
+}
+
+.submit-btn:disabled{
+    opacity:.6;
+    cursor:not-allowed;
+}
+
+#formStatus{
+    font-size:14px;
+    text-align:center;
+    color:var(--muted);
+    min-height:20px;
+}
+
+footer{
+    border-top:1px solid var(--border);
+    padding:30px 20px;
+    text-align:center;
+}
+
+.socials{
+    display:flex;
+    justify-content:center;
+    gap:20px;
+    margin-bottom:18px;
+}
+
+.socials a{
+    width:42px;
+    height:42px;
+    border:1px solid var(--purple);
+    border-radius:50%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    transition:.3s;
+}
+
+.socials a:hover{
+    background:var(--purple);
+    transform:translateY(-4px);
+}
+
+footer p{
+    color:var(--muted);
+    font-size:13px;
+}
+
+.reveal{
+    opacity:0;
+    transform:translateY(25px);
+    transition:opacity .7s ease,transform .7s ease;
+}
+
+.reveal.show{
+    opacity:1;
+    transform:translateY(0);
+}
+
+#topBtn{
+    position:fixed;
+    bottom:20px;
+    right:20px;
+    width:45px;
+    height:45px;
+    background:var(--purple);
+    color:white;
+    border:none;
+    border-radius:10px;
+    cursor:pointer;
+    display:none;
+    z-index:100;
+}
+
+@media(max-width:700px){
+
+    .navbar{
+        padding:16px 20px;
     }
 
-    html {
-      scroll-behavior: smooth;
+    .menu-btn{
+        display:block;
     }
 
-    body {
-      background: rgb(0, 0, 33);
-      color: white;
-      font-family: "Playfair Display", serif;
+    .nav-links{
+        position:absolute;
+        top:70px;
+        left:0;
+        width:100%;
+        background:#080827;
+        border-bottom:1px solid var(--border);
+        display:none;
+        flex-direction:column;
+        text-align:center;
+        padding:25px;
+        gap:22px;
     }
 
-    /* Keyboard focus ke liye saaf outline */
-    a:focus-visible,
-    button:focus-visible {
-      outline: 2px solid skyblue;
-      outline-offset: 3px;
+    .nav-links.active{
+        display:flex;
     }
 
-    nav {
-      min-height: 60px;
-      display: flex;
-      justify-content: space-around;
-      align-items: center;
-      background: rgb(10, 10, 50);
-      flex-wrap: wrap;
-      padding: 10px;
+    .container{
+        padding:65px 20px;
     }
 
-    .left {
-      font-size: 28px;
-      font-weight: bold;
+    .hero{
+        min-height:75vh;
     }
 
-    .right ul {
-      display: flex;
-      gap: 25px;
-      list-style: none;
-      flex-wrap: wrap;
+    .section-title{
+        font-size:29px;
     }
 
-    .right ul a {
-      color: white;
-      text-decoration: none;
-      transition: 0.3s;
+    .contact-section{
+        padding:20px;
     }
 
-    .right ul a:hover {
-      color: skyblue;
+    .about-box{
+        padding:22px;
     }
-
-    .firstsection {
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      text-align: center;
-      min-height: 250px;
-    }
-
-    .firstsection > div {
-      width: 90%;
-    }
-
-    .leftsection {
-      font-size: 2rem;
-      margin: 15px 0;
-    }
-
-    .span,
-    #element {
-      color: rgb(170, 107, 228);
-    }
-
-    main hr {
-      border: 0;
-      background: #9c97f1;
-      height: 1.2px;
-      margin: 20px 55px;
-    }
-
-    .secondsection {
-      max-width: 80vw;
-      margin: auto;
-      padding: 15px 0;
-    }
-
-    .secondsection > span {
-      color: grey;
-    }
-
-    .secondsection h2 {
-      font-size: 28px;
-      margin: 8px 0 15px;
-    }
-
-    .experience {
-      border-left: 2px solid #9c97f1;
-      padding: 5px 0 5px 18px;
-    }
-
-    .experience h3 {
-      color: rgb(170, 107, 228);
-      margin: 12px 0;
-    }
-
-    .experience p,
-    .experience li {
-      color: #ddd;
-      line-height: 1.7;
-    }
-
-    .experience ul {
-      padding-left: 22px;
-    }
-
-    /* ===== Skills Section ===== */
-    .skills-grid {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      margin-top: 10px;
-    }
-
-    .skill-chip {
-      padding: 8px 16px;
-      border: 1px solid rgb(170, 107, 228);
-      border-radius: 999px;
-      color: white;
-      font-size: 16px;
-      transition: 0.3s;
-    }
-
-    .skill-chip:hover {
-      background: rgb(170, 107, 228);
-    }
-
-    /* ===== Projects Section ===== */
-    .project-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 20px;
-      margin-top: 10px;
-    }
-
-    .project-card {
-      background: rgb(10, 10, 50);
-      border: 1px solid #9c97f1;
-      border-radius: 12px;
-      padding: 20px;
-      transition: 0.3s;
-    }
-
-    .project-card:hover {
-      transform: translateY(-6px);
-      box-shadow: 0 0 15px rgb(170, 107, 228);
-    }
-
-    .project-card h3 {
-      color: rgb(170, 107, 228);
-      margin-bottom: 10px;
-    }
-
-    .project-card p {
-      color: #ddd;
-      line-height: 1.6;
-    }
-
-    .project-card .links {
-      display: flex;
-      gap: 10px;
-      margin-top: 15px;
-    }
-
-    .project-card .links a {
-      padding: 6px 16px;
-      border: 1px solid rgb(170, 107, 228);
-      border-radius: 6px;
-      color: white;
-      text-decoration: none;
-      transition: 0.3s;
-    }
-
-    .project-card .links a:hover {
-      background: rgb(170, 107, 228);
-    }
-
-    footer {
-      background: rgb(10, 10, 50);
-      margin-top: 40px;
-      padding: 35px 10%;
-    }
-
-    .footer-container {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 30px;
-    }
-
-    .footer-box h3 {
-      color: rgb(170, 107, 228);
-      margin-bottom: 15px;
-      font-size: 20px;
-    }
-
-    .footer-box p {
-      color: #ccc;
-      line-height: 1.7;
-    }
-
-    .footer-box ul {
-      list-style: none;
-    }
-
-    .footer-box ul li {
-      margin-bottom: 10px;
-    }
-
-    .footer-box a {
-      color: #ccc;
-      text-decoration: none;
-      transition: 0.3s;
-    }
-
-    .footer-box a:hover {
-      color: skyblue;
-    }
-
-    .social-icons {
-      display: flex;
-      gap: 12px;
-      flex-wrap: wrap;
-      margin-top: 15px;
-    }
-
-    .social-icons a {
-      width: 42px;
-      height: 42px;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      color: white;
-      font-size: 19px;
-      border: 1px solid rgb(170, 107, 228);
-      border-radius: 50%;
-      transition: 0.3s ease;
-    }
-
-    .social-icons a:hover {
-      background: rgb(170, 107, 228);
-      transform: translateY(-5px);
-      box-shadow: 0 0 15px rgb(170, 107, 228);
-    }
-
-    .social-icons a:active {
-      transform: scale(0.9);
-    }
-
-    .copyright {
-      text-align: center;
-      border-top: 1px solid #555;
-      margin-top: 30px;
-      padding-top: 20px;
-      color: grey;
-      font-size: 14px;
-    }
-
-    /* ===== Scroll Reveal ===== */
-    .reveal {
-      opacity: 0;
-      transform: translateY(24px);
-      transition: opacity 0.6s ease, transform 0.6s ease;
-    }
-
-    .reveal.visible {
-      opacity: 1;
-      transform: none;
-    }
-
-    /* ===== Back to Top ===== */
-    #backToTop {
-      position: fixed;
-      bottom: 24px;
-      right: 24px;
-      width: 44px;
-      height: 44px;
-      border-radius: 50%;
-      border: 1px solid rgb(170, 107, 228);
-      background: rgb(10, 10, 50);
-      color: white;
-      font-size: 18px;
-      cursor: pointer;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.3s;
-    }
-
-    #backToTop.show {
-      opacity: 1;
-      pointer-events: auto;
-    }
-
-    @media (max-width: 800px) {
-      .footer-container {
-        grid-template-columns: repeat(2, 1fr);
-      }
-    }
-
-    @media (max-width: 600px) {
-      nav {
-        flex-direction: column;
-        gap: 15px;
-      }
-
-      .left {
-        font-size: 23px;
-      }
-
-      .right ul {
-        justify-content: center;
-        gap: 15px;
-      }
-
-      .firstsection {
-        min-height: auto;
-        padding: 15px 0;
-      }
-
-      .leftsection {
-        font-size: 1.7rem;
-        margin: 10px 0;
-      }
-
-      main hr {
-        margin: 15px 20px;
-      }
-
-      .secondsection {
-        max-width: 90vw;
-      }
-
-      .secondsection h2 {
-        font-size: 24px;
-      }
-
-      footer {
-        padding: 30px 8%;
-      }
-
-      .footer-container {
-        grid-template-columns: 1fr;
-        gap: 25px;
-      }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      html {
-        scroll-behavior: auto;
-      }
-
-      .reveal {
-        opacity: 1;
-        transform: none;
-        transition: none;
-      }
-
-      .typed-cursor {
-        display: none;
-      }
-    }
-  </style>
+}
+</style>
 </head>
 
 <body>
 
-  <header>
-    <nav>
-      <div class="left">Tanish's Portfolio</div>
+<header>
+<nav class="navbar">
 
-      <div class="right">
-        <ul>
-          <li><a href="#home">Home</a></li>
-          <li><a href="#about">About</a></li>
-          <li><a href="#skills">Skills</a></li>
-          <li><a href="#projects">Projects</a></li>
-          <li><a href="#contact">Contact Me</a></li>
-        </ul>
-      </div>
-    </nav>
-  </header>
+    <a href="#home" class="logo">Tanish<span>.</span></a>
 
-  <main>
+    <button class="menu-btn" id="menuBtn" aria-label="Open menu">
+        <i class="fas fa-bars"></i>
+    </button>
 
-    <section class="firstsection" id="home">
-      <div class="leftsection">
-        Hi! My name is <span class="span">Tanish</span>
+    <div class="nav-links" id="navLinks">
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+    </div>
 
-        <div>And I am passionate about</div>
+</nav>
+</header>
 
-        <!-- Typed.js load na ho to ye fallback text dikhega -->
-        <span id="element">Web Developer</span>
-      </div>
-    </section>
+<!-- HOME -->
 
-    <hr>
+<section class="container hero" id="home">
 
-    <section class="secondsection" id="about">
+<div class="hero-content reveal">
 
-      <span>My Learning Journey</span>
+    <p class="tag">WELCOME TO MY PORTFOLIO</p>
 
-      <h2>Learning Experience</h2>
+    <h1>Hi, I'm <span>Tanish Kumar</span></h1>
 
-      <div class="experience">
+    <h2 style="color:#aa6be4;margin-bottom:15px;">
+        Beginner Web Developer
+    </h2>
 
-        <h3>Frontend Developer (Beginner)</h3>
+    <p>
+        I am learning web development and building websites using
+        HTML, CSS and JavaScript. I enjoy creating modern,
+        responsive websites and improving my coding skills.
+    </p>
 
-        <p>
-          I am a passionate beginner frontend developer
-          learning and building responsive websites using
-          HTML, CSS, and JavaScript.
-        </p>
+    <div class="buttons">
+        <a href="#projects" class="btn">View Projects</a>
+        <a href="#contact" class="btn">Contact Me</a>
+    </div>
 
-        <ul>
-          <li>Created personal portfolio websites.</li>
-          <li>Developed responsive web page designs.</li>
-          <li>Practiced HTML, CSS, and JavaScript.</li>
-          <li>Built small frontend projects.</li>
-          <li>Continuously learning web development technologies.</li>
-        </ul>
+</div>
 
-        <h3>Currently Learning</h3>
+</section>
 
-        <p>Frontend Development | JavaScript | Python</p>
+<!-- ABOUT -->
 
-      </div>
+<section class="container" id="about">
 
-    </section>
+    <div class="reveal">
 
-    <hr>
+        <h2 class="section-title">About <span>Me</span></h2>
 
-    <section class="secondsection" id="skills">
+        <p class="section-subtitle">A little introduction</p>
 
-      <span>What I Know</span>
+        <div class="about-box">
 
-      <h2>My Skills</h2>
+            Hello! My name is <strong>Tanish Kumar</strong>.
 
-      <div class="skills-grid">
-        <span class="skill-chip">HTML</span>
-        <span class="skill-chip">CSS</span>
-        <span class="skill-chip">JavaScript</span>
-        <span class="skill-chip">Python</span>
-        <span class="skill-chip">Git &amp; GitHub</span>
-        <span class="skill-chip">Responsive Design</span>
-      </div>
+            I am a student and aspiring software engineer interested
+            in web development and programming.
 
-    </section>
-
-    <hr>
-
-    <section class="secondsection" id="projects">
-
-      <span>What I Built</span>
-
-      <h2>My Projects</h2>
-
-      <div class="project-grid">
-
-        <div class="project-card">
-          <h3>Portfolio Website</h3>
-          <p>Responsive portfolio built with HTML, CSS and JavaScript.</p>
-          <div class="links">
-            <a href="https://tanishcoder123.github.io/" target="_blank" rel="noopener noreferrer">Live</a>
-            <a href="https://github.com/tanishcoder123" target="_blank" rel="noopener noreferrer">GitHub</a>
-          </div>
-        </div>
-
-      </div>
-
-    </section>
-
-  </main>
-
-  <footer id="contact">
-
-    <div class="footer-container">
-
-      <div class="footer-box">
-        <h3>About Me</h3>
-
-        <p>
-          Hi! I am Tanish, a beginner web developer.
-          I love coding and creating modern websites.
-          My dream is to become a Software Engineer.
-        </p>
-      </div>
-
-      <div class="footer-box">
-        <h3>Quick Links</h3>
-
-        <ul>
-          <li><a href="#home">Home</a></li>
-          <li><a href="#about">About Me</a></li>
-          <li><a href="#skills">Skills</a></li>
-          <li><a href="#projects">Projects</a></li>
-          <li><a href="#contact">Contact</a></li>
-        </ul>
-      </div>
-
-      <div class="footer-box">
-        <h3>My Skills</h3>
-
-        <ul>
-          <li>HTML</li>
-          <li>CSS</li>
-          <li>JavaScript</li>
-          <li>Python</li>
-        </ul>
-      </div>
-
-      <div class="footer-box">
-        <h3>Connect With Me</h3>
-
-        <div class="social-icons">
-
-          <a href="https://github.com/tanishcoder123"
-             target="_blank"
-             rel="noopener noreferrer"
-             aria-label="GitHub">
-            <i class="fa-brands fa-github"></i>
-          </a>
-
-          <a href="https://www.linkedin.com/in/tanish-coder-7800a743a"
-             target="_blank"
-             rel="noopener noreferrer"
-             aria-label="LinkedIn">
-            <i class="fa-brands fa-linkedin-in"></i>
-          </a>
-
-          <a href="https://www.instagram.com/tanish91704/"
-             target="_blank"
-             rel="noopener noreferrer"
-             aria-label="Instagram">
-            <i class="fa-brands fa-instagram"></i>
-          </a>
-
-          <a href="https://www.youtube.com/@TanishCoder-123"
-             target="_blank"
-             rel="noopener noreferrer"
-             aria-label="YouTube">
-            <i class="fa-brands fa-youtube"></i>
-          </a>
+            I am learning HTML, CSS, JavaScript and Python.
+            I like creating websites, exploring technology and
+            building projects to improve my skills.
 
         </div>
-      </div>
 
     </div>
 
-    <div class="copyright">
-      © 2026 Tanish Kumar | Made with ♥ and Code
+</section>
+
+<!-- SKILLS -->
+
+<section class="container" id="skills">
+
+<div class="reveal">
+
+    <h2 class="section-title">My <span>Skills</span></h2>
+
+    <p class="section-subtitle">Technologies I am learning</p>
+
+    <div class="skills-grid">
+
+        <div class="skill">
+            <i class="fab fa-html5"></i>
+            <h3>HTML</h3>
+        </div>
+
+        <div class="skill">
+            <i class="fab fa-css3-alt"></i>
+            <h3>CSS</h3>
+        </div>
+
+        <div class="skill">
+            <i class="fab fa-js"></i>
+            <h3>JavaScript</h3>
+        </div>
+
+        <div class="skill">
+            <i class="fab fa-python"></i>
+            <h3>Python</h3>
+        </div>
+
+        <div class="skill">
+            <i class="fab fa-github"></i>
+            <h3>GitHub</h3>
+        </div>
+
     </div>
 
-  </footer>
+</div>
 
-  <button id="backToTop" aria-label="Back to top">&uarr;</button>
+</section>
 
-  <script src="https://unpkg.com/typed.js@3.0.0/dist/typed.umd.js"></script>
+<!-- PROJECTS -->
 
-  <script>
-    // Typing effect
-    var typed = new Typed('#element', {
-      strings: ['Web Developer', 'Web Designer'],
-      typeSpeed: 100,
-      loop: true
+<section class="container" id="projects">
+
+<div class="reveal">
+
+    <h2 class="section-title">My <span>Projects</span></h2>
+
+    <p class="section-subtitle">Some of my web development work</p>
+
+    <div class="project-grid">
+
+        <div class="project">
+
+            <i class="fas fa-user"></i>
+
+            <h3>Personal Portfolio</h3>
+
+            <p>
+                A personal portfolio website to showcase my skills,
+                projects and coding journey.
+            </p>
+
+            <a href="https://tanishcoder123.github.io/"
+               target="_blank" class="btn">
+               View Website
+            </a>
+
+        </div>
+
+        <div class="project">
+
+            <i class="fas fa-utensils"></i>
+
+            <h3>Restaurant Website</h3>
+
+            <p>
+                A restaurant website concept with menu details,
+                responsive layout and modern design.
+            </p>
+
+        </div>
+
+        <div class="project">
+
+            <i class="fas fa-shopping-cart"></i>
+
+            <h3>Shopping Website</h3>
+
+            <p>
+                A front-end shopping website concept created
+                for learning HTML, CSS and JavaScript.
+            </p>
+
+        </div>
+
+    </div>
+
+</div>
+
+</section>
+
+<!-- CONTACT FORM -->
+
+<section class="container" id="contact">
+
+<div class="reveal">
+
+    <h2 class="section-title">Contact <span>Me</span></h2>
+
+    <p class="section-subtitle">
+        Send me a message using the form below.
+    </p>
+
+    <div class="contact-section">
+
+        <form class="contact-form" id="contactForm">
+
+            <div class="input-group">
+                <label for="name">Your Name</label>
+                <input
+                    type="text"
+                    name="name"
+                    id="name"
+                    placeholder="Enter your name"
+                    required
+                    maxlength="80">
+            </div>
+
+            <div class="input-group">
+                <label for="email">Your Email</label>
+                <input
+                    type="email"
+                    name="email"
+                    id="email"
+                    placeholder="Enter your email"
+                    required
+                    maxlength="120">
+            </div>
+
+            <div class="input-group">
+                <label for="date">Date</label>
+                <input
+                    type="date"
+                    name="date"
+                    id="date"
+                    required>
+            </div>
+
+            <div class="input-group">
+                <label for="message">Message</label>
+                <textarea
+                    name="message"
+                    id="message"
+                    placeholder="Write your message..."
+                    required
+                    maxlength="2000"></textarea>
+            </div>
+
+            <button type="submit" class="submit-btn" id="submitBtn">
+                <i class="fas fa-paper-plane"></i>
+                Send Message
+            </button>
+
+            <p id="formStatus" aria-live="polite"></p>
+
+        </form>
+
+    </div>
+
+</div>
+
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+
+    <div class="socials">
+
+        <a href="https://github.com/tanishcoder123"
+           target="_blank" aria-label="GitHub">
+            <i class="fab fa-github"></i>
+        </a>
+
+        <a href="https://www.instagram.com/tanish91704"
+           target="_blank" aria-label="Instagram">
+            <i class="fab fa-instagram"></i>
+        </a>
+
+        <a href="https://www.youtube.com/@TanishCoder-123"
+           target="_blank" aria-label="YouTube">
+            <i class="fab fa-youtube"></i>
+        </a>
+
+        <a href="https://www.linkedin.com/in/tanish-coder-7800a743a"
+           target="_blank" aria-label="LinkedIn">
+            <i class="fab fa-linkedin"></i>
+        </a>
+
+    </div>
+
+    <p>© 2026 Tanish Kumar | Built with HTML, CSS & JavaScript</p>
+
+</footer>
+
+<button id="topBtn" aria-label="Back to top">
+    <i class="fas fa-arrow-up"></i>
+</button>
+
+<script>
+
+// MOBILE MENU
+
+const menuBtn = document.getElementById("menuBtn");
+const navLinks = document.getElementById("navLinks");
+
+menuBtn.addEventListener("click", function(){
+
+    navLinks.classList.toggle("active");
+
+    menuBtn.innerHTML = navLinks.classList.contains("active")
+        ? '<i class="fas fa-times"></i>'
+        : '<i class="fas fa-bars"></i>';
+
+});
+
+document.querySelectorAll(".nav-links a").forEach(link => {
+
+    link.addEventListener("click", function(){
+
+        navLinks.classList.remove("active");
+        menuBtn.innerHTML = '<i class="fas fa-bars"></i>';
+
     });
 
-    // Back to top button
-    const backToTop = document.getElementById('backToTop');
+});
 
-    window.addEventListener('scroll', () => {
-      backToTop.classList.toggle('show', window.scrollY > 400);
-    });
+// SCROLL REVEAL
 
-    backToTop.addEventListener('click', () => {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    });
+const revealItems = document.querySelectorAll(".reveal");
 
-    // Scroll reveal: sections tab fade-in hon jab screen par aayein
-    const targets = document.querySelectorAll('.secondsection, footer');
-    targets.forEach(el => el.classList.add('reveal'));
+const observer = new IntersectionObserver(entries => {
 
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('visible');
-          observer.unobserve(entry.target);
+    entries.forEach(entry => {
+
+        if(entry.isIntersecting){
+
+            entry.target.classList.add("show");
+
         }
-      });
-    }, { threshold: 0.15 });
 
-    targets.forEach(el => observer.observe(el));
-  </script>
+    });
+
+},{threshold:0.12});
+
+revealItems.forEach(item => observer.observe(item));
+
+// BACK TO TOP
+
+const topBtn = document.getElementById("topBtn");
+
+window.addEventListener("scroll", function(){
+
+    topBtn.style.display = window.scrollY > 350 ? "block" : "none";
+
+});
+
+topBtn.addEventListener("click", function(){
+
+    window.scrollTo({
+        top:0,
+        behavior:"smooth"
+    });
+
+});
+
+// GOOGLE SHEET CONTACT FORM
+
+const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyYAK4ysThwn7s5zmTZkrTU1ioX4K9uX9FFmO7yGIqaGGhYZRuN3SJiLorH8Ik9Wv3T4g/exec";
+
+const form = document.getElementById("contactForm");
+const statusText = document.getElementById("formStatus");
+const submitBtn = document.getElementById("submitBtn");
+
+form.addEventListener("submit", async function(e){
+
+    e.preventDefault();
+
+    submitBtn.disabled = true;
+    submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Sending...';
+
+    statusText.textContent = "Sending your message...";
+
+    const formData = new FormData(form);
+    const data = new URLSearchParams();
+
+    for(const [key, value] of formData.entries()){
+        data.append(key, value);
+    }
+
+    try{
+
+        await fetch(SCRIPT_URL, {
+            method:"POST",
+            mode:"no-cors",
+            body:data
+        });
+
+        statusText.textContent =
+            "Your message has been submitted. Thank you!";
+
+        form.reset();
+
+    }catch(error){
+
+        statusText.textContent =
+            "Unable to send. Please try again.";
+
+    }
+
+    submitBtn.disabled = false;
+    submitBtn.innerHTML = '<i class="fas fa-paper-plane"></i> Send Message';
+
+});
+
+</script>
 
 </body>
-  </html>
+</html>

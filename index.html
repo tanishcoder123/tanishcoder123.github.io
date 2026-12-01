@@ -4,10 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Tanish Kumar | Web Developer</title>
-
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<title>Tanish Kumar | Portfolio</title>
 
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 
@@ -16,51 +13,53 @@
     margin:0;
     padding:0;
     box-sizing:border-box;
-    scroll-behavior:smooth;
 }
 
 :root{
-    --bg:#000021;
-    --card:#0c0c35;
+    --bg:#05051e;
+    --card:#0e1030;
     --purple:#aa6be4;
     --text:#ffffff;
-    --muted:#b5b5c9;
-    --border:rgba(170,107,228,.25);
+    --muted:#b7b7cc;
+    --border:rgba(170,107,228,.3);
 }
 
 body{
-    font-family:'Poppins',sans-serif;
+    font-family:Arial,sans-serif;
     background:var(--bg);
     color:var(--text);
-    overflow-x:hidden;
+}
+
+html{
+    scroll-behavior:smooth;
 }
 
 a{
-    text-decoration:none;
     color:inherit;
+    text-decoration:none;
 }
 
 header{
     position:sticky;
     top:0;
-    z-index:1000;
-    background:rgba(7,7,35,.95);
-    backdrop-filter:blur(12px);
+    z-index:50;
+    background:rgba(5,5,30,.94);
     border-bottom:1px solid var(--border);
+    backdrop-filter:blur(10px);
 }
 
 .navbar{
     max-width:1150px;
     margin:auto;
-    padding:18px 25px;
+    padding:18px 22px;
     display:flex;
     align-items:center;
     justify-content:space-between;
 }
 
 .logo{
-    font-size:24px;
-    font-weight:700;
+    font-size:25px;
+    font-weight:bold;
 }
 
 .logo span{
@@ -69,6 +68,7 @@ header{
 
 .nav-links{
     display:flex;
+    align-items:center;
     gap:25px;
 }
 
@@ -81,19 +81,37 @@ header{
     color:var(--purple);
 }
 
+.profile-btn{
+    width:43px;
+    height:43px;
+    border-radius:50%;
+    border:2px solid var(--purple);
+    background:#141438;
+    color:white;
+    cursor:pointer;
+    display:none;
+    font-size:17px;
+    overflow:hidden;
+}
+
+.profile-btn:hover{
+    background:var(--purple);
+}
+
 .menu-btn{
     display:none;
-    background:none;
-    border:none;
+    background:transparent;
+    border:1px solid var(--purple);
     color:white;
-    font-size:23px;
+    padding:9px 12px;
+    border-radius:8px;
     cursor:pointer;
 }
 
 .container{
     max-width:1100px;
     margin:auto;
-    padding:80px 25px;
+    padding:85px 22px;
 }
 
 .hero{
@@ -102,48 +120,41 @@ header{
     align-items:center;
 }
 
-.hero-content{
-    max-width:750px;
-}
-
-.tag{
+.hero small{
     color:var(--purple);
-    font-size:14px;
-    letter-spacing:2px;
+    letter-spacing:3px;
 }
 
 .hero h1{
-    font-family:'Playfair Display',serif;
-    font-size:clamp(38px,7vw,75px);
-    margin:18px 0;
+    font-size:clamp(38px,7vw,72px);
+    margin:20px 0;
 }
 
 .hero h1 span{
     color:var(--purple);
 }
 
-.hero p{
-    color:var(--muted);
-    line-height:1.9;
-    max-width:600px;
+.hero h2{
+    color:#c8a1f0;
+    margin-bottom:20px;
 }
 
-.buttons{
-    display:flex;
-    gap:15px;
-    margin-top:30px;
-    flex-wrap:wrap;
+.hero p{
+    max-width:620px;
+    line-height:1.9;
+    color:var(--muted);
 }
 
 .btn{
+    display:inline-block;
+    margin-top:25px;
     padding:12px 22px;
     border:1px solid var(--purple);
     border-radius:8px;
-    color:white;
     background:transparent;
-    display:inline-block;
-    transition:.3s;
+    color:white;
     cursor:pointer;
+    transition:.3s;
 }
 
 .btn:hover{
@@ -151,31 +162,27 @@ header{
     transform:translateY(-3px);
 }
 
-.section-title{
-    font-size:35px;
+.title{
+    font-size:36px;
     margin-bottom:12px;
 }
 
-.section-title span{
+.title span{
     color:var(--purple);
 }
 
-.section-subtitle{
+.subtitle{
     color:var(--muted);
-    margin-bottom:35px;
+    margin-bottom:30px;
 }
 
 .about-box{
-    border:1px solid var(--border);
-    background:var(--card);
     padding:30px;
-    border-radius:16px;
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:15px;
     line-height:1.9;
     color:var(--muted);
-}
-
-.about-box strong{
-    color:white;
 }
 
 .skills-grid{
@@ -185,11 +192,11 @@ header{
 }
 
 .skill{
-    border:1px solid var(--border);
     background:var(--card);
-    padding:22px;
-    text-align:center;
+    border:1px solid var(--border);
+    padding:24px;
     border-radius:12px;
+    text-align:center;
     transition:.3s;
 }
 
@@ -204,21 +211,17 @@ header{
     margin-bottom:12px;
 }
 
-.skill h3{
-    font-size:15px;
-}
-
-.project-grid{
+.projects-grid{
     display:grid;
     grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
-    gap:22px;
+    gap:20px;
 }
 
 .project{
-    padding:25px;
-    border:1px solid var(--border);
     background:var(--card);
+    border:1px solid var(--border);
     border-radius:14px;
+    padding:25px;
     transition:.3s;
 }
 
@@ -234,121 +237,36 @@ header{
 }
 
 .project h3{
-    margin-bottom:10px;
+    margin-bottom:12px;
 }
 
 .project p{
-    font-size:14px;
     color:var(--muted);
     line-height:1.8;
-}
-
-.project .btn{
-    margin-top:18px;
-    font-size:13px;
-}
-
-.contact-section{
-    border:1px solid var(--border);
-    border-radius:18px;
-    background:var(--card);
-    padding:30px;
-}
-
-.contact-form{
-    display:grid;
-    gap:18px;
-}
-
-.input-group{
-    display:grid;
-    gap:8px;
-}
-
-.input-group label{
     font-size:14px;
-    color:#ddd;
-}
-
-.input-group input,
-.input-group textarea{
-    width:100%;
-    padding:14px;
-    border:1px solid rgba(170,107,228,.35);
-    background:#05051f;
-    border-radius:8px;
-    color:white;
-    font-family:inherit;
-    outline:none;
-    transition:.3s;
-}
-
-.input-group input:focus,
-.input-group textarea:focus{
-    border-color:var(--purple);
-    box-shadow:0 0 0 3px rgba(170,107,228,.12);
-}
-
-.input-group textarea{
-    min-height:130px;
-    resize:vertical;
-}
-
-input[type="date"]{
-    color-scheme:dark;
-}
-
-.submit-btn{
-    width:100%;
-    padding:14px;
-    border:1px solid var(--purple);
-    background:transparent;
-    color:white;
-    border-radius:8px;
-    font-family:inherit;
-    font-size:15px;
-    cursor:pointer;
-    transition:.3s;
-}
-
-.submit-btn:hover{
-    background:var(--purple);
-    transform:translateY(-2px);
-}
-
-.submit-btn:disabled{
-    opacity:.6;
-    cursor:not-allowed;
-}
-
-#formStatus{
-    font-size:14px;
-    text-align:center;
-    color:var(--muted);
-    min-height:20px;
 }
 
 footer{
-    border-top:1px solid var(--border);
-    padding:30px 20px;
     text-align:center;
+    padding:30px 20px;
+    border-top:1px solid var(--border);
 }
 
 .socials{
     display:flex;
     justify-content:center;
-    gap:20px;
+    gap:16px;
     margin-bottom:18px;
 }
 
 .socials a{
     width:42px;
     height:42px;
-    border:1px solid var(--purple);
-    border-radius:50%;
     display:flex;
     align-items:center;
     justify-content:center;
+    border:1px solid var(--purple);
+    border-radius:50%;
     transition:.3s;
 }
 
@@ -362,53 +280,191 @@ footer p{
     font-size:13px;
 }
 
-.reveal{
-    opacity:0;
-    transform:translateY(25px);
-    transition:opacity .7s ease,transform .7s ease;
+/* POPUP */
+
+.overlay{
+    position:fixed;
+    inset:0;
+    z-index:999;
+    background:rgba(0,0,0,.78);
+    backdrop-filter:blur(8px);
+    display:none;
+    align-items:center;
+    justify-content:center;
+    padding:15px;
 }
 
-.reveal.show{
-    opacity:1;
-    transform:translateY(0);
+.overlay.open{
+    display:flex;
+}
+
+.modal{
+    position:relative;
+    width:100%;
+    max-width:430px;
+    max-height:90vh;
+    overflow-y:auto;
+    background:#10102f;
+    border:1px solid var(--purple);
+    border-radius:18px;
+    padding:26px;
+    box-shadow:0 0 40px rgba(170,107,228,.15);
+}
+
+.close-btn{
+    position:absolute;
+    right:15px;
+    top:15px;
+    width:35px;
+    height:35px;
+    background:transparent;
+    color:white;
+    border:1px solid var(--purple);
+    border-radius:8px;
+    cursor:pointer;
+    font-size:22px;
+}
+
+.close-btn:hover{
+    background:var(--purple);
+}
+
+.modal h2{
+    font-size:27px;
+    margin:12px 0;
+}
+
+.modal h2 span{
+    color:var(--purple);
+}
+
+.modal-description{
+    color:var(--muted);
+    font-size:14px;
+    line-height:1.7;
+    margin-bottom:20px;
+}
+
+.field{
+    margin-bottom:16px;
+}
+
+.field label{
+    display:block;
+    font-size:14px;
+    margin-bottom:8px;
+}
+
+.field input,
+.field textarea{
+    width:100%;
+    padding:13px;
+    background:#070720;
+    border:1px solid #34345b;
+    color:white;
+    border-radius:8px;
+    font-family:inherit;
+    outline:none;
+}
+
+.field input:focus,
+.field textarea:focus{
+    border-color:var(--purple);
+}
+
+.field input[type="date"]{
+    color-scheme:dark;
+}
+
+.field textarea{
+    min-height:100px;
+    resize:vertical;
+}
+
+.submit-btn{
+    width:100%;
+    padding:14px;
+    border:1px solid var(--purple);
+    background:transparent;
+    color:white;
+    border-radius:8px;
+    font-size:15px;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.submit-btn:hover{
+    background:var(--purple);
+}
+
+.submit-btn:disabled{
+    opacity:.6;
+    cursor:wait;
+}
+
+.status{
+    text-align:center;
+    color:var(--muted);
+    font-size:13px;
+    margin-top:12px;
+    line-height:1.6;
+}
+
+/* PROFILE */
+
+.profile-data{
+    margin-top:20px;
+    background:#070720;
+    padding:17px;
+    border-radius:10px;
+    border:1px solid #34345b;
+    overflow-wrap:anywhere;
+}
+
+.profile-data p{
+    margin:12px 0;
+    color:var(--muted);
+    line-height:1.7;
+}
+
+.profile-data strong{
+    color:var(--purple);
 }
 
 #topBtn{
     position:fixed;
-    bottom:20px;
     right:20px;
+    bottom:20px;
     width:45px;
     height:45px;
-    background:var(--purple);
-    color:white;
-    border:none;
+    border:1px solid var(--purple);
     border-radius:10px;
+    background:#aa6be4;
+    color:white;
     cursor:pointer;
     display:none;
-    z-index:100;
 }
 
 @media(max-width:700px){
-
-    .navbar{
-        padding:16px 20px;
-    }
 
     .menu-btn{
         display:block;
     }
 
+    .navbar{
+        padding:15px;
+    }
+
     .nav-links{
+        display:none;
         position:absolute;
         top:70px;
         left:0;
         width:100%;
-        background:#080827;
-        border-bottom:1px solid var(--border);
-        display:none;
-        flex-direction:column;
-        text-align:center;
         padding:25px;
+        background:#090925;
+        border-bottom:1px solid var(--border);
+        flex-direction:column;
         gap:22px;
     }
 
@@ -420,20 +476,16 @@ footer p{
         padding:65px 20px;
     }
 
-    .hero{
-        min-height:75vh;
-    }
-
-    .section-title{
-        font-size:29px;
-    }
-
-    .contact-section{
-        padding:20px;
+    .title{
+        font-size:30px;
     }
 
     .about-box{
         padding:22px;
+    }
+
+    .modal{
+        padding:22px 18px;
     }
 }
 </style>
@@ -446,7 +498,7 @@ footer p{
 
     <a href="#home" class="logo">Tanish<span>.</span></a>
 
-    <button class="menu-btn" id="menuBtn" aria-label="Open menu">
+    <button class="menu-btn" id="menuBtn">
         <i class="fas fa-bars"></i>
     </button>
 
@@ -455,7 +507,10 @@ footer p{
         <a href="#about">About</a>
         <a href="#skills">Skills</a>
         <a href="#projects">Projects</a>
-        <a href="#contact">Contact</a>
+
+        <button class="profile-btn" id="profileBtn" title="My Profile">
+            <i class="fas fa-user"></i>
+        </button>
     </div>
 
 </nav>
@@ -464,55 +519,40 @@ footer p{
 <!-- HOME -->
 
 <section class="container hero" id="home">
+<div>
 
-<div class="hero-content reveal">
-
-    <p class="tag">WELCOME TO MY PORTFOLIO</p>
+    <small>WELCOME TO MY PORTFOLIO</small>
 
     <h1>Hi, I'm <span>Tanish Kumar</span></h1>
 
-    <h2 style="color:#aa6be4;margin-bottom:15px;">
-        Beginner Web Developer
-    </h2>
+    <h2>Beginner Web Developer</h2>
 
     <p>
-        I am learning web development and building websites using
-        HTML, CSS and JavaScript. I enjoy creating modern,
-        responsive websites and improving my coding skills.
+        I am learning HTML, CSS, JavaScript and Python.
+        I love building websites and exploring technology.
+        Welcome to my coding journey.
     </p>
 
-    <div class="buttons">
-        <a href="#projects" class="btn">View Projects</a>
-        <a href="#contact" class="btn">Contact Me</a>
-    </div>
+    <a href="#projects" class="btn">View My Projects</a>
 
 </div>
-
 </section>
 
 <!-- ABOUT -->
 
 <section class="container" id="about">
 
-    <div class="reveal">
+    <h2 class="title">About <span>Me</span></h2>
 
-        <h2 class="section-title">About <span>Me</span></h2>
+    <p class="subtitle">A little introduction</p>
 
-        <p class="section-subtitle">A little introduction</p>
+    <div class="about-box">
+        Hi! My name is Tanish Kumar. I am a student and
+        aspiring software engineer interested in web development.
 
-        <div class="about-box">
-
-            Hello! My name is <strong>Tanish Kumar</strong>.
-
-            I am a student and aspiring software engineer interested
-            in web development and programming.
-
-            I am learning HTML, CSS, JavaScript and Python.
-            I like creating websites, exploring technology and
-            building projects to improve my skills.
-
-        </div>
-
+        I am learning HTML, CSS, JavaScript and Python.
+        I enjoy creating websites, learning new things and
+        building projects to improve my coding skills.
     </div>
 
 </section>
@@ -521,11 +561,9 @@ footer p{
 
 <section class="container" id="skills">
 
-<div class="reveal">
+    <h2 class="title">My <span>Skills</span></h2>
 
-    <h2 class="section-title">My <span>Skills</span></h2>
-
-    <p class="section-subtitle">Technologies I am learning</p>
+    <p class="subtitle">Technologies I am learning</p>
 
     <div class="skills-grid">
 
@@ -556,167 +594,69 @@ footer p{
 
     </div>
 
-</div>
-
 </section>
 
 <!-- PROJECTS -->
 
 <section class="container" id="projects">
 
-<div class="reveal">
+    <h2 class="title">My <span>Projects</span></h2>
 
-    <h2 class="section-title">My <span>Projects</span></h2>
+    <p class="subtitle">Projects created during my learning journey</p>
 
-    <p class="section-subtitle">Some of my web development work</p>
-
-    <div class="project-grid">
+    <div class="projects-grid">
 
         <div class="project">
-
             <i class="fas fa-user"></i>
-
             <h3>Personal Portfolio</h3>
-
             <p>
-                A personal portfolio website to showcase my skills,
+                A personal website to showcase my skills,
                 projects and coding journey.
             </p>
-
-            <a href="https://tanishcoder123.github.io/"
-               target="_blank" class="btn">
-               View Website
+            <a class="btn" href="https://tanishcoder123.github.io/" target="_blank">
+                Visit Website
             </a>
-
         </div>
 
         <div class="project">
-
             <i class="fas fa-utensils"></i>
-
             <h3>Restaurant Website</h3>
-
             <p>
-                A restaurant website concept with menu details,
-                responsive layout and modern design.
+                A restaurant website concept with menu,
+                layout and responsive design.
             </p>
-
         </div>
 
         <div class="project">
-
             <i class="fas fa-shopping-cart"></i>
-
             <h3>Shopping Website</h3>
-
             <p>
-                A front-end shopping website concept created
-                for learning HTML, CSS and JavaScript.
+                A shopping website interface created
+                for learning frontend development.
             </p>
-
         </div>
 
     </div>
 
-</div>
-
 </section>
-
-<!-- CONTACT FORM -->
-
-<section class="container" id="contact">
-
-<div class="reveal">
-
-    <h2 class="section-title">Contact <span>Me</span></h2>
-
-    <p class="section-subtitle">
-        Send me a message using the form below.
-    </p>
-
-    <div class="contact-section">
-
-        <form class="contact-form" id="contactForm">
-
-            <div class="input-group">
-                <label for="name">Your Name</label>
-                <input
-                    type="text"
-                    name="name"
-                    id="name"
-                    placeholder="Enter your name"
-                    required
-                    maxlength="80">
-            </div>
-
-            <div class="input-group">
-                <label for="email">Your Email</label>
-                <input
-                    type="email"
-                    name="email"
-                    id="email"
-                    placeholder="Enter your email"
-                    required
-                    maxlength="120">
-            </div>
-
-            <div class="input-group">
-                <label for="date">Date</label>
-                <input
-                    type="date"
-                    name="date"
-                    id="date"
-                    required>
-            </div>
-
-            <div class="input-group">
-                <label for="message">Message</label>
-                <textarea
-                    name="message"
-                    id="message"
-                    placeholder="Write your message..."
-                    required
-                    maxlength="2000"></textarea>
-            </div>
-
-            <button type="submit" class="submit-btn" id="submitBtn">
-                <i class="fas fa-paper-plane"></i>
-                Send Message
-            </button>
-
-            <p id="formStatus" aria-live="polite"></p>
-
-        </form>
-
-    </div>
-
-</div>
-
-</section>
-
-<!-- FOOTER -->
 
 <footer>
 
     <div class="socials">
 
-        <a href="https://github.com/tanishcoder123"
-           target="_blank" aria-label="GitHub">
+        <a href="https://github.com/tanishcoder123" target="_blank">
             <i class="fab fa-github"></i>
         </a>
 
-        <a href="https://www.instagram.com/tanish91704"
-           target="_blank" aria-label="Instagram">
+        <a href="https://www.instagram.com/tanish91704" target="_blank">
             <i class="fab fa-instagram"></i>
         </a>
 
-        <a href="https://www.youtube.com/@TanishCoder-123"
-           target="_blank" aria-label="YouTube">
+        <a href="https://www.youtube.com/@TanishCoder-123" target="_blank">
             <i class="fab fa-youtube"></i>
         </a>
 
-        <a href="https://www.linkedin.com/in/tanish-coder-7800a743a"
-           target="_blank" aria-label="LinkedIn">
+        <a href="https://www.linkedin.com/in/tanish-coder-7800a743a" target="_blank">
             <i class="fab fa-linkedin"></i>
         </a>
 
@@ -726,124 +666,270 @@ footer p{
 
 </footer>
 
-<button id="topBtn" aria-label="Back to top">
-    <i class="fas fa-arrow-up"></i>
-</button>
+<button id="topBtn"><i class="fas fa-arrow-up"></i></button>
+
+<!-- POPUP OVERLAY -->
+
+<div class="overlay" id="overlay">
+
+    <!-- SIGNUP MODAL -->
+
+    <div class="modal" id="signupModal">
+
+        <button class="close-btn" id="closeSignup">×</button>
+
+        <h2>Welcome <span>!</span></h2>
+
+        <p class="modal-description">
+            Sign up to visit my portfolio.
+        </p>
+
+        <form id="signupForm">
+
+            <div class="field">
+                <label>Name</label>
+                <input type="text" name="name" required maxlength="80">
+            </div>
+
+            <div class="field">
+                <label>Email</label>
+                <input type="email" name="email" required maxlength="120">
+            </div>
+
+            <div class="field">
+                <label>Date</label>
+                <input type="date" name="date" required>
+            </div>
+
+            <div class="field">
+                <label>Message</label>
+                <textarea name="message" placeholder="Write a message..." maxlength="2000"></textarea>
+            </div>
+
+            <button class="submit-btn" type="submit" id="submitBtn">
+                Sign Up
+            </button>
+
+            <p class="status" id="status"></p>
+
+        </form>
+
+    </div>
+
+    <!-- PROFILE MODAL -->
+
+    <div class="modal" id="profileModal" style="display:none">
+
+        <button class="close-btn" id="closeProfile">×</button>
+
+        <h2>My <span>Profile</span></h2>
+
+        <p class="modal-description">
+            Your saved visitor information.
+        </p>
+
+        <div class="profile-data" id="profileData"></div>
+
+        <button class="btn" id="doneBtn">Close</button>
+
+    </div>
+
+</div>
 
 <script>
 
-// MOBILE MENU
+// GOOGLE SHEET URL
+
+const SCRIPT_URL =
+"https://script.google.com/macros/s/AKfycbyYAK4ysThwn7s5zmTZkrTU1ioX4K9uX9FFmO7yGIqaGGhYZRuN3SJiLorH8Ik9Wv3T4g/exec";
+
+const KEY = "tanish_signup_profile";
+
+// ELEMENTS
+
+const overlay = document.getElementById("overlay");
+const signupModal = document.getElementById("signupModal");
+const profileModal = document.getElementById("profileModal");
+
+const signupForm = document.getElementById("signupForm");
+const statusText = document.getElementById("status");
+const submitBtn = document.getElementById("submitBtn");
+
+const profileBtn = document.getElementById("profileBtn");
+const profileData = document.getElementById("profileData");
+
+// OPEN SIGNUP
+
+function openSignup(){
+    profileModal.style.display = "none";
+    signupModal.style.display = "block";
+    overlay.classList.add("open");
+}
+
+// CLOSE MODAL
+
+function closeModal(){
+    overlay.classList.remove("open");
+}
+
+// ESCAPE
+
+document.addEventListener("keydown",function(e){
+    if(e.key === "Escape"){
+        closeModal();
+    }
+});
+
+// BACKGROUND CLOSE
+
+overlay.addEventListener("click",function(e){
+    if(e.target === overlay){
+        closeModal();
+    }
+});
+
+// MENU
 
 const menuBtn = document.getElementById("menuBtn");
 const navLinks = document.getElementById("navLinks");
 
-menuBtn.addEventListener("click", function(){
-
+menuBtn.addEventListener("click",function(){
     navLinks.classList.toggle("active");
-
-    menuBtn.innerHTML = navLinks.classList.contains("active")
-        ? '<i class="fas fa-times"></i>'
-        : '<i class="fas fa-bars"></i>';
-
 });
 
-document.querySelectorAll(".nav-links a").forEach(link => {
-
-    link.addEventListener("click", function(){
-
+document.querySelectorAll(".nav-links a").forEach(function(link){
+    link.addEventListener("click",function(){
         navLinks.classList.remove("active");
-        menuBtn.innerHTML = '<i class="fas fa-bars"></i>';
-
     });
+});
+
+// SAFE HTML
+
+function safe(value){
+    return String(value || "").replace(/[&<>"']/g,function(char){
+        return {
+            "&":"&amp;",
+            "<":"&lt;",
+            ">":"&gt;",
+            '"':"&quot;",
+            "'":"&#39;"
+        }[char];
+    });
+}
+
+// PROFILE
+
+profileBtn.addEventListener("click",function(){
+
+    const user = JSON.parse(localStorage.getItem(KEY) || "null");
+
+    if(!user) return;
+
+    signupModal.style.display = "none";
+    profileModal.style.display = "block";
+    overlay.classList.add("open");
+
+    profileData.innerHTML = `
+        <p><strong>Name:</strong> ${safe(user.name)}</p>
+        <p><strong>Email:</strong> ${safe(user.email)}</p>
+        <p><strong>Date:</strong> ${safe(user.date)}</p>
+        <p><strong>Message:</strong> ${safe(user.message || "None")}</p>
+    `;
 
 });
 
-// SCROLL REVEAL
+// CLOSE PROFILE
 
-const revealItems = document.querySelectorAll(".reveal");
+document.getElementById("closeProfile").addEventListener("click",closeModal);
+document.getElementById("doneBtn").addEventListener("click",closeModal);
 
-const observer = new IntersectionObserver(entries => {
+// CLOSE SIGNUP
 
-    entries.forEach(entry => {
+document.getElementById("closeSignup").addEventListener("click",closeModal);
 
-        if(entry.isIntersecting){
+// CHECK SIGNUP
 
-            entry.target.classList.add("show");
+window.addEventListener("DOMContentLoaded",function(){
 
-        }
+    const user = localStorage.getItem(KEY);
 
-    });
-
-},{threshold:0.12});
-
-revealItems.forEach(item => observer.observe(item));
-
-// BACK TO TOP
-
-const topBtn = document.getElementById("topBtn");
-
-window.addEventListener("scroll", function(){
-
-    topBtn.style.display = window.scrollY > 350 ? "block" : "none";
+    if(user){
+        profileBtn.style.display = "inline-flex";
+        overlay.classList.remove("open");
+    }else{
+        openSignup();
+    }
 
 });
 
-topBtn.addEventListener("click", function(){
+// SIGNUP SUBMISSION
 
-    window.scrollTo({
-        top:0,
-        behavior:"smooth"
-    });
-
-});
-
-// GOOGLE SHEET CONTACT FORM
-
-const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyYAK4ysThwn7s5zmTZkrTU1ioX4K9uX9FFmO7yGIqaGGhYZRuN3SJiLorH8Ik9Wv3T4g/exec";
-
-const form = document.getElementById("contactForm");
-const statusText = document.getElementById("formStatus");
-const submitBtn = document.getElementById("submitBtn");
-
-form.addEventListener("submit", async function(e){
+signupForm.addEventListener("submit",async function(e){
 
     e.preventDefault();
 
     submitBtn.disabled = true;
-    submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Sending...';
+    submitBtn.textContent = "Submitting...";
+    statusText.textContent = "Please wait...";
 
-    statusText.textContent = "Sending your message...";
-
-    const formData = new FormData(form);
+    const fd = new FormData(signupForm);
     const data = new URLSearchParams();
 
-    for(const [key, value] of formData.entries()){
-        data.append(key, value);
+    for(const [key,value] of fd.entries()){
+        data.append(key,value);
     }
+
+    const user = {
+        name:fd.get("name"),
+        email:fd.get("email"),
+        date:fd.get("date"),
+        message:fd.get("message")
+    };
 
     try{
 
-        await fetch(SCRIPT_URL, {
+        // GOOGLE SHEETS
+
+        await fetch(SCRIPT_URL,{
             method:"POST",
             mode:"no-cors",
             body:data
         });
 
-        statusText.textContent =
-            "Your message has been submitted. Thank you!";
+        // SAVE LOCALLY
 
-        form.reset();
+        localStorage.setItem(KEY,JSON.stringify(user));
+
+        profileBtn.style.display = "inline-flex";
+
+        closeModal();
+        signupForm.reset();
+        statusText.textContent = "";
 
     }catch(error){
 
-        statusText.textContent =
-            "Unable to send. Please try again.";
+        statusText.textContent = "Something went wrong. Please try again.";
 
     }
 
     submitBtn.disabled = false;
-    submitBtn.innerHTML = '<i class="fas fa-paper-plane"></i> Send Message';
+    submitBtn.textContent = "Sign Up";
 
+});
+
+// BACK TO TOP
+
+const topBtn = document.getElementById("topBtn");
+
+window.addEventListener("scroll",function(){
+    topBtn.style.display = window.scrollY > 300 ? "block" : "none";
+});
+
+topBtn.addEventListener("click",function(){
+    window.scrollTo({
+        top:0,
+        behavior:"smooth"
+    });
 });
 
 </script>

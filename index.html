@@ -1,938 +1,1887 @@
-
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="scroll-smooth dark">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Tanish Kumar | Portfolio</title>
-
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
-
-<style>
-*{
-    margin:0;
-    padding:0;
-    box-sizing:border-box;
-}
-
-:root{
-    --bg:#05051e;
-    --card:#0e1030;
-    --purple:#aa6be4;
-    --text:#ffffff;
-    --muted:#b7b7cc;
-    --border:rgba(170,107,228,.3);
-}
-
-body{
-    font-family:Arial,sans-serif;
-    background:var(--bg);
-    color:var(--text);
-}
-
-html{
-    scroll-behavior:smooth;
-}
-
-a{
-    color:inherit;
-    text-decoration:none;
-}
-
-header{
-    position:sticky;
-    top:0;
-    z-index:50;
-    background:rgba(5,5,30,.94);
-    border-bottom:1px solid var(--border);
-    backdrop-filter:blur(10px);
-}
-
-.navbar{
-    max-width:1150px;
-    margin:auto;
-    padding:18px 22px;
-    display:flex;
-    align-items:center;
-    justify-content:space-between;
-}
-
-.logo{
-    font-size:25px;
-    font-weight:bold;
-}
-
-.logo span{
-    color:var(--purple);
-}
-
-.nav-links{
-    display:flex;
-    align-items:center;
-    gap:25px;
-}
-
-.nav-links a{
-    font-size:14px;
-    transition:.3s;
-}
-
-.nav-links a:hover{
-    color:var(--purple);
-}
-
-.profile-btn{
-    width:43px;
-    height:43px;
-    border-radius:50%;
-    border:2px solid var(--purple);
-    background:#141438;
-    color:white;
-    cursor:pointer;
-    display:none;
-    font-size:17px;
-    overflow:hidden;
-}
-
-.profile-btn:hover{
-    background:var(--purple);
-}
-
-.menu-btn{
-    display:none;
-    background:transparent;
-    border:1px solid var(--purple);
-    color:white;
-    padding:9px 12px;
-    border-radius:8px;
-    cursor:pointer;
-}
-
-.container{
-    max-width:1100px;
-    margin:auto;
-    padding:85px 22px;
-}
-
-.hero{
-    min-height:85vh;
-    display:flex;
-    align-items:center;
-}
-
-.hero small{
-    color:var(--purple);
-    letter-spacing:3px;
-}
-
-.hero h1{
-    font-size:clamp(38px,7vw,72px);
-    margin:20px 0;
-}
-
-.hero h1 span{
-    color:var(--purple);
-}
-
-.hero h2{
-    color:#c8a1f0;
-    margin-bottom:20px;
-}
-
-.hero p{
-    max-width:620px;
-    line-height:1.9;
-    color:var(--muted);
-}
-
-.btn{
-    display:inline-block;
-    margin-top:25px;
-    padding:12px 22px;
-    border:1px solid var(--purple);
-    border-radius:8px;
-    background:transparent;
-    color:white;
-    cursor:pointer;
-    transition:.3s;
-}
-
-.btn:hover{
-    background:var(--purple);
-    transform:translateY(-3px);
-}
-
-.title{
-    font-size:36px;
-    margin-bottom:12px;
-}
-
-.title span{
-    color:var(--purple);
-}
-
-.subtitle{
-    color:var(--muted);
-    margin-bottom:30px;
-}
-
-.about-box{
-    padding:30px;
-    background:var(--card);
-    border:1px solid var(--border);
-    border-radius:15px;
-    line-height:1.9;
-    color:var(--muted);
-}
-
-.skills-grid{
-    display:grid;
-    grid-template-columns:repeat(auto-fit,minmax(140px,1fr));
-    gap:18px;
-}
-
-.skill{
-    background:var(--card);
-    border:1px solid var(--border);
-    padding:24px;
-    border-radius:12px;
-    text-align:center;
-    transition:.3s;
-}
-
-.skill:hover{
-    transform:translateY(-5px);
-    border-color:var(--purple);
-}
-
-.skill i{
-    font-size:30px;
-    color:var(--purple);
-    margin-bottom:12px;
-}
-
-.projects-grid{
-    display:grid;
-    grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
-    gap:20px;
-}
-
-.project{
-    background:var(--card);
-    border:1px solid var(--border);
-    border-radius:14px;
-    padding:25px;
-    transition:.3s;
-}
-
-.project:hover{
-    transform:translateY(-5px);
-    border-color:var(--purple);
-}
-
-.project i{
-    font-size:28px;
-    color:var(--purple);
-    margin-bottom:15px;
-}
-
-.project h3{
-    margin-bottom:12px;
-}
-
-.project p{
-    color:var(--muted);
-    line-height:1.8;
-    font-size:14px;
-}
-
-footer{
-    text-align:center;
-    padding:30px 20px;
-    border-top:1px solid var(--border);
-}
-
-.socials{
-    display:flex;
-    justify-content:center;
-    gap:16px;
-    margin-bottom:18px;
-}
-
-.socials a{
-    width:42px;
-    height:42px;
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    border:1px solid var(--purple);
-    border-radius:50%;
-    transition:.3s;
-}
-
-.socials a:hover{
-    background:var(--purple);
-    transform:translateY(-4px);
-}
-
-footer p{
-    color:var(--muted);
-    font-size:13px;
-}
-
-/* POPUP */
-
-.overlay{
-    position:fixed;
-    inset:0;
-    z-index:999;
-    background:rgba(0,0,0,.78);
-    backdrop-filter:blur(8px);
-    display:none;
-    align-items:center;
-    justify-content:center;
-    padding:15px;
-}
-
-.overlay.open{
-    display:flex;
-}
-
-.modal{
-    position:relative;
-    width:100%;
-    max-width:430px;
-    max-height:90vh;
-    overflow-y:auto;
-    background:#10102f;
-    border:1px solid var(--purple);
-    border-radius:18px;
-    padding:26px;
-    box-shadow:0 0 40px rgba(170,107,228,.15);
-}
-
-.close-btn{
-    position:absolute;
-    right:15px;
-    top:15px;
-    width:35px;
-    height:35px;
-    background:transparent;
-    color:white;
-    border:1px solid var(--purple);
-    border-radius:8px;
-    cursor:pointer;
-    font-size:22px;
-}
-
-.close-btn:hover{
-    background:var(--purple);
-}
-
-.modal h2{
-    font-size:27px;
-    margin:12px 0;
-}
-
-.modal h2 span{
-    color:var(--purple);
-}
-
-.modal-description{
-    color:var(--muted);
-    font-size:14px;
-    line-height:1.7;
-    margin-bottom:20px;
-}
-
-.field{
-    margin-bottom:16px;
-}
-
-.field label{
-    display:block;
-    font-size:14px;
-    margin-bottom:8px;
-}
-
-.field input,
-.field textarea{
-    width:100%;
-    padding:13px;
-    background:#070720;
-    border:1px solid #34345b;
-    color:white;
-    border-radius:8px;
-    font-family:inherit;
-    outline:none;
-}
-
-.field input:focus,
-.field textarea:focus{
-    border-color:var(--purple);
-}
-
-.field input[type="date"]{
-    color-scheme:dark;
-}
-
-.field textarea{
-    min-height:100px;
-    resize:vertical;
-}
-
-.submit-btn{
-    width:100%;
-    padding:14px;
-    border:1px solid var(--purple);
-    background:transparent;
-    color:white;
-    border-radius:8px;
-    font-size:15px;
-    cursor:pointer;
-    transition:.3s;
-}
-
-.submit-btn:hover{
-    background:var(--purple);
-}
-
-.submit-btn:disabled{
-    opacity:.6;
-    cursor:wait;
-}
-
-.status{
-    text-align:center;
-    color:var(--muted);
-    font-size:13px;
-    margin-top:12px;
-    line-height:1.6;
-}
-
-/* PROFILE */
-
-.profile-data{
-    margin-top:20px;
-    background:#070720;
-    padding:17px;
-    border-radius:10px;
-    border:1px solid #34345b;
-    overflow-wrap:anywhere;
-}
-
-.profile-data p{
-    margin:12px 0;
-    color:var(--muted);
-    line-height:1.7;
-}
-
-.profile-data strong{
-    color:var(--purple);
-}
-
-#topBtn{
-    position:fixed;
-    right:20px;
-    bottom:20px;
-    width:45px;
-    height:45px;
-    border:1px solid var(--purple);
-    border-radius:10px;
-    background:#aa6be4;
-    color:white;
-    cursor:pointer;
-    display:none;
-}
-
-@media(max-width:700px){
-
-    .menu-btn{
-        display:block;
-    }
-
-    .navbar{
-        padding:15px;
-    }
-
-    .nav-links{
-        display:none;
-        position:absolute;
-        top:70px;
-        left:0;
-        width:100%;
-        padding:25px;
-        background:#090925;
-        border-bottom:1px solid var(--border);
-        flex-direction:column;
-        gap:22px;
-    }
-
-    .nav-links.active{
-        display:flex;
-    }
-
-    .container{
-        padding:65px 20px;
-    }
-
-    .title{
-        font-size:30px;
-    }
-
-    .about-box{
-        padding:22px;
-    }
-
-    .modal{
-        padding:22px 18px;
-    }
-}
-</style>
-</head>
-
-<body>
-
-<header>
-<nav class="navbar">
-
-    <a href="#home" class="logo">Tanish<span>.</span></a>
-
-    <button class="menu-btn" id="menuBtn">
-        <i class="fas fa-bars"></i>
-    </button>
-
-    <div class="nav-links" id="navLinks">
-        <a href="#home">Home</a>
-        <a href="#about">About</a>
-        <a href="#skills">Skills</a>
-        <a href="#projects">Projects</a>
-
-        <button class="profile-btn" id="profileBtn" title="My Profile">
-            <i class="fas fa-user"></i>
-        </button>
-    </div>
-
-</nav>
-</header>
-
-<!-- HOME -->
-
-<section class="container hero" id="home">
-<div>
-
-    <small>WELCOME TO MY PORTFOLIO</small>
-
-    <h1>Hi, I'm <span>Tanish Kumar</span></h1>
-
-    <h2>Beginner Web Developer</h2>
-
-    <p>
-        I am learning HTML, CSS, JavaScript and Python.
-        I love building websites and exploring technology.
-        Welcome to my coding journey.
-    </p>
-
-    <a href="#projects" class="btn">View My Projects</a>
-
-</div>
-</section>
-
-<!-- ABOUT -->
-
-<section class="container" id="about">
-
-    <h2 class="title">About <span>Me</span></h2>
-
-    <p class="subtitle">A little introduction</p>
-
-    <div class="about-box">
-        Hi! My name is Tanish Kumar. I am a student and
-        aspiring software engineer interested in web development.
-
-        I am learning HTML, CSS, JavaScript and Python.
-        I enjoy creating websites, learning new things and
-        building projects to improve my coding skills.
-    </div>
-
-</section>
-
-<!-- SKILLS -->
-
-<section class="container" id="skills">
-
-    <h2 class="title">My <span>Skills</span></h2>
-
-    <p class="subtitle">Technologies I am learning</p>
-
-    <div class="skills-grid">
-
-        <div class="skill">
-            <i class="fab fa-html5"></i>
-            <h3>HTML</h3>
-        </div>
-
-        <div class="skill">
-            <i class="fab fa-css3-alt"></i>
-            <h3>CSS</h3>
-        </div>
-
-        <div class="skill">
-            <i class="fab fa-js"></i>
-            <h3>JavaScript</h3>
-        </div>
-
-        <div class="skill">
-            <i class="fab fa-python"></i>
-            <h3>Python</h3>
-        </div>
-
-        <div class="skill">
-            <i class="fab fa-github"></i>
-            <h3>GitHub</h3>
-        </div>
-
-    </div>
-
-</section>
-
-<!-- PROJECTS -->
-
-<section class="container" id="projects">
-
-    <h2 class="title">My <span>Projects</span></h2>
-
-    <p class="subtitle">Projects created during my learning journey</p>
-
-    <div class="projects-grid">
-
-        <div class="project">
-            <i class="fas fa-user"></i>
-            <h3>Personal Portfolio</h3>
-            <p>
-                A personal website to showcase my skills,
-                projects and coding journey.
-            </p>
-            <a class="btn" href="https://tanishcoder123.github.io/" target="_blank">
-                Visit Website
-            </a>
-        </div>
-
-        <div class="project">
-            <i class="fas fa-utensils"></i>
-            <h3>Restaurant Website</h3>
-            <p>
-                A restaurant website concept with menu,
-                layout and responsive design.
-            </p>
-        </div>
-
-        <div class="project">
-            <i class="fas fa-shopping-cart"></i>
-            <h3>Shopping Website</h3>
-            <p>
-                A shopping website interface created
-                for learning frontend development.
-            </p>
-        </div>
-
-    </div>
-
-</section>
-
-<footer>
-
-    <div class="socials">
-
-        <a href="https://github.com/tanishcoder123" target="_blank">
-            <i class="fab fa-github"></i>
-        </a>
-
-        <a href="https://www.instagram.com/tanish91704" target="_blank">
-            <i class="fab fa-instagram"></i>
-        </a>
-
-        <a href="https://www.youtube.com/@TanishCoder-123" target="_blank">
-            <i class="fab fa-youtube"></i>
-        </a>
-
-        <a href="https://www.linkedin.com/in/tanish-coder-7800a743a" target="_blank">
-            <i class="fab fa-linkedin"></i>
-        </a>
-
-    </div>
-
-    <p>© 2026 Tanish Kumar | Built with HTML, CSS & JavaScript</p>
-
-</footer>
-
-<button id="topBtn"><i class="fas fa-arrow-up"></i></button>
-
-<!-- POPUP OVERLAY -->
-
-<div class="overlay" id="overlay">
-
-    <!-- SIGNUP MODAL -->
-
-    <div class="modal" id="signupModal">
-
-        <button class="close-btn" id="closeSignup">×</button>
-
-        <h2>Welcome <span>!</span></h2>
-
-        <p class="modal-description">
-            Sign up to visit my portfolio.
-        </p>
-
-        <form id="signupForm">
-
-            <div class="field">
-                <label>Name</label>
-                <input type="text" name="name" required maxlength="80">
-            </div>
-
-            <div class="field">
-                <label>Email</label>
-                <input type="email" name="email" required maxlength="120">
-            </div>
-
-            <div class="field">
-                <label>Date</label>
-                <input type="date" name="date" required>
-            </div>
-
-            <div class="field">
-                <label>Message</label>
-                <textarea name="message" placeholder="Write a message..." maxlength="2000"></textarea>
-            </div>
-
-            <button class="submit-btn" type="submit" id="submitBtn">
-                Sign Up
-            </button>
-
-            <p class="status" id="status"></p>
-
-        </form>
-
-    </div>
-
-    <!-- PROFILE MODAL -->
-
-    <div class="modal" id="profileModal" style="display:none">
-
-        <button class="close-btn" id="closeProfile">×</button>
-
-        <h2>My <span>Profile</span></h2>
-
-        <p class="modal-description">
-            Your saved visitor information.
-        </p>
-
-        <div class="profile-data" id="profileData"></div>
-
-        <button class="btn" id="doneBtn">Close</button>
-
-    </div>
-
-</div>
-
-<script>
-
-// GOOGLE SHEET URL
-
-const SCRIPT_URL =
-"https://script.google.com/macros/s/AKfycbyYAK4ysThwn7s5zmTZkrTU1ioX4K9uX9FFmO7yGIqaGGhYZRuN3SJiLorH8Ik9Wv3T4g/exec";
-
-const KEY = "tanish_signup_profile";
-
-// ELEMENTS
-
-const overlay = document.getElementById("overlay");
-const signupModal = document.getElementById("signupModal");
-const profileModal = document.getElementById("profileModal");
-
-const signupForm = document.getElementById("signupForm");
-const statusText = document.getElementById("status");
-const submitBtn = document.getElementById("submitBtn");
-
-const profileBtn = document.getElementById("profileBtn");
-const profileData = document.getElementById("profileData");
-
-// OPEN SIGNUP
-
-function openSignup(){
-    profileModal.style.display = "none";
-    signupModal.style.display = "block";
-    overlay.classList.add("open");
-}
-
-// CLOSE MODAL
-
-function closeModal(){
-    overlay.classList.remove("open");
-}
-
-// ESCAPE
-
-document.addEventListener("keydown",function(e){
-    if(e.key === "Escape"){
-        closeModal();
-    }
-});
-
-// BACKGROUND CLOSE
-
-overlay.addEventListener("click",function(e){
-    if(e.target === overlay){
-        closeModal();
-    }
-});
-
-// MENU
-
-const menuBtn = document.getElementById("menuBtn");
-const navLinks = document.getElementById("navLinks");
-
-menuBtn.addEventListener("click",function(){
-    navLinks.classList.toggle("active");
-});
-
-document.querySelectorAll(".nav-links a").forEach(function(link){
-    link.addEventListener("click",function(){
-        navLinks.classList.remove("active");
-    });
-});
-
-// SAFE HTML
-
-function safe(value){
-    return String(value || "").replace(/[&<>"']/g,function(char){
-        return {
-            "&":"&amp;",
-            "<":"&lt;",
-            ">":"&gt;",
-            '"':"&quot;",
-            "'":"&#39;"
-        }[char];
-    });
-}
-
-// PROFILE
-
-profileBtn.addEventListener("click",function(){
-
-    const user = JSON.parse(localStorage.getItem(KEY) || "null");
-
-    if(!user) return;
-
-    signupModal.style.display = "none";
-    profileModal.style.display = "block";
-    overlay.classList.add("open");
-
-    profileData.innerHTML = `
-        <p><strong>Name:</strong> ${safe(user.name)}</p>
-        <p><strong>Email:</strong> ${safe(user.email)}</p>
-        <p><strong>Date:</strong> ${safe(user.date)}</p>
-        <p><strong>Message:</strong> ${safe(user.message || "None")}</p>
-    `;
-
-});
-
-// CLOSE PROFILE
-
-document.getElementById("closeProfile").addEventListener("click",closeModal);
-document.getElementById("doneBtn").addEventListener("click",closeModal);
-
-// CLOSE SIGNUP
-
-document.getElementById("closeSignup").addEventListener("click",closeModal);
-
-// CHECK SIGNUP
-
-window.addEventListener("DOMContentLoaded",function(){
-
-    const user = localStorage.getItem(KEY);
-
-    if(user){
-        profileBtn.style.display = "inline-flex";
-        overlay.classList.remove("open");
-    }else{
-        openSignup();
-    }
-
-});
-
-// SIGNUP SUBMISSION
-
-signupForm.addEventListener("submit",async function(e){
-
-    e.preventDefault();
-
-    submitBtn.disabled = true;
-    submitBtn.textContent = "Submitting...";
-    statusText.textContent = "Please wait...";
-
-    const fd = new FormData(signupForm);
-    const data = new URLSearchParams();
-
-    for(const [key,value] of fd.entries()){
-        data.append(key,value);
-    }
-
-    const user = {
-        name:fd.get("name"),
-        email:fd.get("email"),
-        date:fd.get("date"),
-        message:fd.get("message")
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tanish Kumar | Developer Portfolio & Coding Journey</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+        },
+      },
     };
+  </script>
 
-    try{
+  <style>
+    :root {
+      --bg-primary: #f8fafc;
+      --bg-secondary: #ffffff;
+      --bg-card: rgba(255, 255, 255, 0.85);
+      --border-color: rgba(203, 213, 225, 0.8);
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --accent-primary: #0284c7;
+      --accent-secondary: #4f46e5;
+      --glow-color: rgba(14, 165, 233, 0.12);
+    }
 
-        // GOOGLE SHEETS
+    html.dark {
+      --bg-primary: #060a13;
+      --bg-secondary: #0b1120;
+      --bg-card: rgba(14, 22, 40, 0.78);
+      --border-color: rgba(30, 41, 59, 0.85);
+      --text-primary: #f8fafc;
+      --text-secondary: #94a3b8;
+      --accent-primary: #22d3ee;
+      --accent-secondary: #818cf8;
+      --glow-color: rgba(34, 211, 238, 0.14);
+    }
 
-        await fetch(SCRIPT_URL,{
-            method:"POST",
-            mode:"no-cors",
-            body:data
+    body {
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      transition: background-color 0.35s ease, color 0.35s ease;
+    }
+
+    .theme-card {
+      background-color: var(--bg-card);
+      border-color: var(--border-color);
+      transition: background-color 0.35s ease, border-color 0.35s ease, transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease;
+    }
+
+    /* Scroll Reveal Animations */
+    .reveal {
+      opacity: 0;
+      transform: translateY(26px);
+      transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* 3D Tilt Card Perspective */
+    .tilt-card {
+      transform-style: preserve-3d;
+      will-change: transform;
+    }
+
+    /* Typing Caret */
+    @keyframes blinkCaret {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0; }
+    }
+    .typing-caret {
+      display: inline-block;
+      width: 2.5px;
+      height: 1.1em;
+      background-color: #22d3ee;
+      margin-left: 4px;
+      vertical-align: middle;
+      animation: blinkCaret 0.85s infinite;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: var(--bg-primary);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #334155;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #22d3ee;
+    }
+  </style>
+</head>
+<body class="font-sans antialiased selection:bg-cyan-500/30 selection:text-cyan-300 overflow-x-hidden relative">
+
+  <!-- Top Scroll Progress Bar -->
+  <div class="fixed top-0 left-0 right-0 h-1 z-50 bg-transparent pointer-events-none">
+    <div id="scrollProgressBar" class="h-full w-0 bg-gradient-to-r from-cyan-400 via-sky-500 to-indigo-500 transition-[width] duration-75"></div>
+  </div>
+
+  <!-- Desktop Cursor Ambient Glow -->
+  <div id="cursorGlow" class="hidden lg:block fixed w-96 h-96 rounded-full pointer-events-none -z-10 blur-3xl transition-transform duration-150 ease-out" style="background: radial-gradient(circle, var(--glow-color) 0%, transparent 70%); transform: translate(-50%, -50%);"></div>
+
+  <!-- Sticky Agency-Grade Header -->
+  <header class="sticky top-0 z-40 backdrop-blur-xl bg-white/80 dark:bg-[#060a13]/80 border-b border-slate-200/80 dark:border-slate-800/80 transition-colors">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-3">
+      <!-- Brand + Live Status -->
+      <div class="flex items-center gap-4">
+        <a href="#home" class="text-2xl font-black tracking-tight text-slate-900 dark:text-white flex items-center gap-0.5 group">
+          <span>Tanish</span><span class="text-cyan-500 dark:text-cyan-400 group-hover:text-indigo-500 transition-colors">.</span>
+        </a>
+        <div class="hidden xl:inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-mono bg-emerald-500/10 text-emerald-600 dark:text-emerald-300 border border-emerald-500/25">
+          <span class="w-2 h-2 rounded-full bg-emerald-500 animate-ping"></span>
+          <span>Open to Learning &amp; Collabs</span>
+        </div>
+      </div>
+
+      <!-- Desktop Navigation Links -->
+      <nav class="hidden lg:flex items-center gap-7 text-sm font-medium text-slate-600 dark:text-slate-300">
+        <a href="#home" class="nav-link hover:text-cyan-600 dark:hover:text-cyan-400 transition-colors py-2">Home</a>
+        <a href="#about" class="nav-link hover:text-cyan-600 dark:hover:text-cyan-400 transition-colors py-2">About</a>
+        <a href="#skills" class="nav-link hover:text-cyan-600 dark:hover:text-cyan-400 transition-colors py-2">Skills</a>
+        <a href="#journey" class="nav-link hover:text-cyan-600 dark:hover:text-cyan-400 transition-colors py-2">Journey</a>
+        <a href="#projects" class="nav-link hover:text-cyan-600 dark:hover:text-cyan-400 transition-colors py-2">Projects</a>
+        <a href="#contact" class="nav-link hover:text-cyan-600 dark:hover:text-cyan-400 transition-colors py-2">Guestbook</a>
+      </nav>
+
+      <!-- Right Controls: Theme Toggle + Visitor Modals -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <!-- Theme Toggle Button -->
+        <button
+          id="themeToggleBtn"
+          type="button"
+          aria-label="Toggle Dark or Light Mode"
+          class="w-10 h-10 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-100/80 dark:bg-slate-900/80 text-slate-700 dark:text-amber-300 hover:border-cyan-400 flex items-center justify-center transition-all"
+        >
+          <i id="themeIcon" class="fa-solid fa-sun text-base"></i>
+        </button>
+
+        <!-- Sign Up Button (Desktop) -->
+        <button
+          id="openWelcomeNavBtn"
+          type="button"
+          class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl text-xs font-semibold text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700/80 bg-white/80 dark:bg-slate-900/70 hover:border-cyan-400 transition-all"
+        >
+          <i class="fa-solid fa-user-plus text-cyan-500 dark:text-cyan-400"></i>
+          <span>Sign Up</span>
+        </button>
+
+        <!-- My Profile Button -->
+        <button
+          id="openProfileNavBtn"
+          type="button"
+          class="px-3.5 sm:px-4 py-2.5 rounded-xl text-xs font-bold text-slate-950 bg-gradient-to-r from-cyan-400 to-indigo-400 hover:from-cyan-300 hover:to-indigo-300 shadow-lg shadow-cyan-500/20 transition-all flex items-center gap-2"
+        >
+          <i class="fa-solid fa-id-badge text-sm"></i>
+          <span id="navProfileLabel">My Profile</span>
+          <span id="profileBadge" class="hidden w-2.5 h-2.5 rounded-full bg-emerald-600 ring-2 ring-white"></span>
+        </button>
+
+        <!-- Mobile Menu Toggle -->
+        <button
+          id="mobileMenuToggle"
+          type="button"
+          aria-label="Open Navigation Menu"
+          class="lg:hidden w-10 h-10 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-100 dark:bg-slate-900 text-slate-700 dark:text-slate-200 flex items-center justify-center"
+        >
+          <i class="fa-solid fa-bars text-base"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobileMenu" class="hidden lg:hidden border-t border-slate-200 dark:border-slate-800 bg-white/95 dark:bg-slate-950/95 backdrop-blur-xl px-4 pt-3 pb-5 space-y-1.5">
+      <a href="#home" class="mobile-link block px-4 py-2.5 rounded-xl text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-cyan-500/10 hover:text-cyan-500">Home</a>
+      <a href="#about" class="mobile-link block px-4 py-2.5 rounded-xl text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-cyan-500/10 hover:text-cyan-500">About</a>
+      <a href="#skills" class="mobile-link block px-4 py-2.5 rounded-xl text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-cyan-500/10 hover:text-cyan-500">Skills</a>
+      <a href="#journey" class="mobile-link block px-4 py-2.5 rounded-xl text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-cyan-500/10 hover:text-cyan-500">Journey</a>
+      <a href="#projects" class="mobile-link block px-4 py-2.5 rounded-xl text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-cyan-500/10 hover:text-cyan-500">Projects</a>
+      <a href="#contact" class="mobile-link block px-4 py-2.5 rounded-xl text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-cyan-500/10 hover:text-cyan-500">Guestbook &amp; Contact</a>
+      <div class="pt-2 border-t border-slate-200 dark:border-slate-800">
+        <button
+          id="openWelcomeMobileBtn"
+          type="button"
+          class="w-full py-2.5 px-4 rounded-xl text-sm font-semibold text-cyan-600 dark:text-cyan-300 border border-cyan-500/30 bg-cyan-500/10 text-left"
+        >
+          <i class="fa-solid fa-user-plus mr-2"></i>Visitor Sign Up
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Toast Notification -->
+  <div
+    id="toastMessage"
+    class="fixed bottom-5 right-5 z-50 translate-y-24 opacity-0 pointer-events-none transition-all duration-300 max-w-sm rounded-2xl border border-cyan-500/40 bg-white/95 dark:bg-slate-900/95 backdrop-blur-xl px-4 py-3.5 shadow-2xl flex items-center gap-3"
+  >
+    <div class="w-8 h-8 rounded-xl bg-cyan-500/20 text-cyan-500 dark:text-cyan-400 flex items-center justify-center shrink-0">
+      <i class="fa-solid fa-circle-check"></i>
+    </div>
+    <p id="toastText" class="text-sm text-slate-800 dark:text-slate-200 font-medium"></p>
+  </div>
+
+  <main>
+    <!-- ========================================================= -->
+    <!-- 1. HERO SECTION WITH INTERACTIVE PARTICLE CONSTELLATION   -->
+    <!-- ========================================================= -->
+    <section id="home" class="relative min-h-[88vh] flex items-center py-16 sm:py-24 px-4 sm:px-6 lg:px-8 overflow-hidden">
+      <!-- Interactive Particle Canvas -->
+      <canvas id="heroParticles" class="absolute inset-0 w-full h-full pointer-events-none"></canvas>
+
+      <div class="relative z-10 max-w-7xl mx-auto w-full grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        <!-- Left Hero Content -->
+        <div class="lg:col-span-7 text-center lg:text-left">
+          <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-cyan-500/30 bg-cyan-500/10 text-cyan-600 dark:text-cyan-300 font-mono text-xs sm:text-sm tracking-widest uppercase mb-6">
+            <span class="w-2 h-2 rounded-full bg-cyan-400 animate-pulse"></span>
+            WELCOME TO MY PORTFOLIO
+          </div>
+
+          <h1 class="text-4xl sm:text-6xl xl:text-7xl font-black tracking-tight text-slate-900 dark:text-white leading-[1.08] mb-4">
+            Hi, I'm <br class="hidden sm:inline" />
+            <span class="bg-gradient-to-r from-cyan-500 via-sky-400 to-indigo-500 bg-clip-text text-transparent">
+              Tanish Kumar
+            </span>
+          </h1>
+
+          <!-- Animated Role Typer -->
+          <div class="h-10 sm:h-12 flex items-center justify-center lg:justify-start mb-6">
+            <p class="text-xl sm:text-2xl md:text-3xl font-bold text-slate-700 dark:text-slate-200 font-mono">
+              <span class="text-cyan-500">&gt; </span><span id="typedRoleText">Beginner Web Developer</span><span class="typing-caret"></span>
+            </p>
+          </div>
+
+          <p class="max-w-2xl mx-auto lg:mx-0 text-base sm:text-lg text-slate-600 dark:text-slate-400 leading-relaxed mb-9">
+            I am learning <strong class="text-slate-900 dark:text-slate-200">HTML, CSS, JavaScript and Python</strong>. I love building interactive websites and exploring modern web technology. Welcome to my coding journey!
+          </p>
+
+          <!-- Primary & Secondary CTAs -->
+          <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
+            <a
+              href="#projects"
+              class="w-full sm:w-auto px-8 py-4 rounded-2xl font-bold text-slate-950 bg-gradient-to-r from-cyan-400 to-indigo-400 hover:from-cyan-300 hover:to-indigo-300 shadow-xl shadow-cyan-500/25 hover:shadow-cyan-500/40 transition-all flex items-center justify-center gap-2.5"
+            >
+              <span>View My Projects</span>
+              <i class="fa-solid fa-arrow-down text-sm"></i>
+            </a>
+            <button
+              id="heroConnectBtn"
+              type="button"
+              class="w-full sm:w-auto px-8 py-4 rounded-2xl font-bold text-slate-800 dark:text-slate-200 border border-slate-300 dark:border-slate-700/90 bg-white/80 dark:bg-slate-900/70 hover:border-cyan-400 transition-all flex items-center justify-center gap-2.5"
+            >
+              <i class="fa-solid fa-paper-plane text-cyan-500"></i>
+              <span>Connect &amp; Sign Up</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Right Interactive Code Card (tanish.json) -->
+        <div class="lg:col-span-5">
+          <div class="tilt-card rounded-3xl border border-slate-200 dark:border-slate-800 bg-slate-950 text-slate-200 shadow-2xl overflow-hidden">
+            <!-- Terminal Header -->
+            <div class="px-5 py-3.5 bg-slate-900 border-b border-slate-800 flex items-center justify-between">
+              <div class="flex items-center gap-2">
+                <span class="w-3 h-3 rounded-full bg-rose-500"></span>
+                <span class="w-3 h-3 rounded-full bg-amber-400"></span>
+                <span class="w-3 h-3 rounded-full bg-emerald-500"></span>
+                <span class="ml-2 font-mono text-xs text-slate-400">tanish.json</span>
+              </div>
+              <button
+                id="copyJsonBtn"
+                type="button"
+                class="text-xs font-mono px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-cyan-300 transition-colors"
+              >
+                <i class="fa-regular fa-copy mr-1"></i>Copy
+              </button>
+            </div>
+
+            <!-- Interactive JSON Body -->
+            <div class="p-6 font-mono text-xs sm:text-sm leading-relaxed overflow-x-auto">
+              <pre id="tanishJsonBlock"><code>{
+  <span class="text-sky-400">"name"</span>: <span class="text-emerald-300">"Tanish Kumar"</span>,
+  <span class="text-sky-400">"location"</span>: <span class="text-emerald-300">"India"</span>,
+  <span class="text-sky-400">"role"</span>: <span class="text-emerald-300">"Aspiring Software Engineer"</span>,
+  <span class="text-sky-400">"stack"</span>: [
+    <span class="text-amber-300">"HTML5"</span>,
+    <span class="text-amber-300">"CSS3"</span>,
+    <span class="text-amber-300">"JavaScript"</span>,
+    <span class="text-amber-300">"Python"</span>,
+    <span class="text-amber-300">"GitHub"</span>
+  ],
+  <span class="text-sky-400">"status"</span>: <span class="text-cyan-300">"Building &amp; Learning Daily 🚀"</span>
+}</code></pre>
+            </div>
+
+            <!-- Terminal Action Footer -->
+            <div class="px-5 py-3 bg-slate-900/90 border-t border-slate-800 flex items-center justify-between text-xs font-mono text-slate-400">
+              <span>UTF-8 • JSON</span>
+              <button id="runTerminalPingBtn" type="button" class="text-emerald-400 hover:text-emerald-300 flex items-center gap-1.5">
+                <i class="fa-solid fa-play text-[10px]"></i>
+                <span id="terminalPingOutput">Run status check</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- 2. ABOUT ME + INTERACTIVE STATS & LEARNING ROADMAP        -->
+    <!-- ========================================================= -->
+    <section id="about" class="py-20 sm:py-28 px-4 sm:px-6 lg:px-8 border-t border-slate-200/80 dark:border-slate-800/70">
+      <div class="max-w-6xl mx-auto">
+        <div class="text-center mb-14 reveal">
+          <span class="text-xs font-mono uppercase tracking-widest text-cyan-600 dark:text-cyan-400">Who I Am</span>
+          <h2 class="text-3xl sm:text-5xl font-extrabold text-slate-900 dark:text-white mt-2">About Me</h2>
+        </div>
+
+        <div class="theme-card rounded-3xl border p-6 sm:p-10 lg:p-12 shadow-xl reveal">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+            <!-- Avatar Emblem & Quick Badges -->
+            <div class="lg:col-span-4 flex flex-col items-center text-center">
+              <div class="relative w-36 h-36 sm:w-44 sm:h-44 rounded-3xl bg-gradient-to-br from-cyan-400 via-sky-500 to-indigo-600 p-1 shadow-2xl shadow-cyan-500/20 mb-5">
+                <div class="w-full h-full rounded-[22px] bg-slate-950 flex flex-col items-center justify-center">
+                  <span class="text-4xl sm:text-5xl font-black bg-gradient-to-r from-cyan-300 to-indigo-300 bg-clip-text text-transparent">TK</span>
+                  <span class="text-[11px] font-mono text-slate-400 mt-1">@tanishcoder123</span>
+                </div>
+              </div>
+              <div class="flex flex-wrap justify-center gap-2">
+                <span class="px-3 py-1 rounded-full text-xs font-mono bg-cyan-500/10 text-cyan-600 dark:text-cyan-300 border border-cyan-500/20">Student</span>
+                <span class="px-3 py-1 rounded-full text-xs font-mono bg-indigo-500/10 text-indigo-600 dark:text-indigo-300 border border-indigo-500/20">Web Dev</span>
+                <span class="px-3 py-1 rounded-full text-xs font-mono bg-emerald-500/10 text-emerald-600 dark:text-emerald-300 border border-emerald-500/20">India</span>
+              </div>
+            </div>
+
+            <!-- Bio & Animated Counters -->
+            <div class="lg:col-span-8 space-y-5 text-slate-600 dark:text-slate-300 text-base sm:text-lg leading-relaxed">
+              <p>
+                Hello! I'm <strong class="text-slate-900 dark:text-white font-bold">Tanish Kumar</strong>, a dedicated student and aspiring software engineer passionate about crafting clean, user-friendly websites and learning how software powers the modern world.
+              </p>
+              <p>
+                Currently, I am focusing on <span class="text-cyan-600 dark:text-cyan-400 font-semibold">HTML, CSS, JavaScript, and Python</span>. Every project I build is an opportunity to experiment with responsive layouts, interactive DOM features, and structured programming logic.
+              </p>
+
+              <!-- Interactive Animated Stats Counters -->
+              <div id="statsContainer" class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-4">
+                <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50/90 dark:bg-slate-900/70 p-5">
+                  <div class="text-3xl font-black text-cyan-600 dark:text-cyan-400">
+                    <span class="stat-counter" data-target="3">0</span>+
+                  </div>
+                  <div class="text-xs font-mono uppercase tracking-wider text-slate-500 dark:text-slate-400 mt-1">Projects Built</div>
+                </div>
+                <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50/90 dark:bg-slate-900/70 p-5">
+                  <div class="text-3xl font-black text-indigo-600 dark:text-indigo-400">
+                    <span class="stat-counter" data-target="5">0</span>
+                  </div>
+                  <div class="text-xs font-mono uppercase tracking-wider text-slate-500 dark:text-slate-400 mt-1">Technologies Learning</div>
+                </div>
+                <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50/90 dark:bg-slate-900/70 p-5">
+                  <div class="text-3xl font-black text-emerald-600 dark:text-emerald-400">
+                    <span class="stat-counter" data-target="250">0</span>+
+                  </div>
+                  <div class="text-xs font-mono uppercase tracking-wider text-slate-500 dark:text-slate-400 mt-1">Commits &amp; Practice Hrs</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Learning Journey / Roadmap Timeline -->
+        <div id="journey" class="mt-24 pt-6 reveal">
+          <div class="text-center mb-12">
+            <span class="text-xs font-mono uppercase tracking-widest text-cyan-600 dark:text-cyan-400">Step-by-Step Growth</span>
+            <h3 class="text-2xl sm:text-4xl font-extrabold text-slate-900 dark:text-white mt-2">Coding Journey &amp; Roadmap</h3>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+            <!-- Milestone 1 -->
+            <div class="theme-card tilt-card rounded-3xl border p-6 relative overflow-hidden">
+              <div class="flex items-center justify-between mb-4">
+                <span class="text-xs font-mono font-bold px-3 py-1 rounded-full bg-orange-500/15 text-orange-600 dark:text-orange-300">Phase 01</span>
+                <i class="fa-solid fa-circle-check text-emerald-500"></i>
+              </div>
+              <h4 class="text-lg font-bold text-slate-900 dark:text-white mb-2">HTML &amp; CSS Foundations</h4>
+              <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                Mastered semantic HTML5 tags, Flexbox, CSS Grid, and responsive mobile-first layouts.
+              </p>
+            </div>
+
+            <!-- Milestone 2 -->
+            <div class="theme-card tilt-card rounded-3xl border p-6 relative overflow-hidden">
+              <div class="flex items-center justify-between mb-4">
+                <span class="text-xs font-mono font-bold px-3 py-1 rounded-full bg-yellow-500/15 text-yellow-600 dark:text-yellow-300">Phase 02</span>
+                <i class="fa-solid fa-circle-check text-emerald-500"></i>
+              </div>
+              <h4 class="text-lg font-bold text-slate-900 dark:text-white mb-2">JavaScript Interactivity</h4>
+              <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                Built interactive modals, dynamic forms, DOM event listeners, and localStorage state persistence.
+              </p>
+            </div>
+
+            <!-- Milestone 3 -->
+            <div class="theme-card tilt-card rounded-3xl border p-6 relative overflow-hidden">
+              <div class="flex items-center justify-between mb-4">
+                <span class="text-xs font-mono font-bold px-3 py-1 rounded-full bg-emerald-500/15 text-emerald-600 dark:text-emerald-300">Phase 03</span>
+                <span class="w-2.5 h-2.5 rounded-full bg-cyan-400 animate-pulse"></span>
+              </div>
+              <h4 class="text-lg font-bold text-slate-900 dark:text-white mb-2">Python &amp; Logic</h4>
+              <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                Practicing algorithmic thinking, loops, functions, data structures, and clean Python scripts.
+              </p>
+            </div>
+
+            <!-- Milestone 4 -->
+            <div class="theme-card tilt-card rounded-3xl border p-6 relative overflow-hidden">
+              <div class="flex items-center justify-between mb-4">
+                <span class="text-xs font-mono font-bold px-3 py-1 rounded-full bg-indigo-500/15 text-indigo-600 dark:text-indigo-300">Phase 04</span>
+                <i class="fa-brands fa-github text-slate-400"></i>
+              </div>
+              <h4 class="text-lg font-bold text-slate-900 dark:text-white mb-2">GitHub &amp; Open Source</h4>
+              <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                Publishing projects on GitHub Pages, managing commits, and preparing for full-stack apps.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- 3. ADVANCED SKILLS SECTION WITH FILTERS & INSPECTOR       -->
+    <!-- ========================================================= -->
+    <section id="skills" class="py-20 sm:py-28 px-4 sm:px-6 lg:px-8 border-t border-slate-200/80 dark:border-slate-800/70 bg-slate-100/50 dark:bg-slate-950/40">
+      <div class="max-w-6xl mx-auto">
+        <div class="text-center mb-10 reveal">
+          <span class="text-xs font-mono uppercase tracking-widest text-cyan-600 dark:text-cyan-400">Technologies I Am Learning</span>
+          <h2 class="text-3xl sm:text-5xl font-extrabold text-slate-900 dark:text-white mt-2">My Skills</h2>
+          <p class="text-slate-600 dark:text-slate-400 max-w-xl mx-auto mt-3 text-sm sm:text-base">
+            Filter by category or click any skill card to inspect core concepts and what I've built with it.
+          </p>
+        </div>
+
+        <!-- Category Filter Tabs -->
+        <div class="flex flex-wrap items-center justify-center gap-2.5 mb-12 reveal">
+          <button type="button" data-skill-filter="all" class="skill-filter-btn active px-5 py-2.5 rounded-2xl text-xs sm:text-sm font-bold bg-gradient-to-r from-cyan-400 to-indigo-400 text-slate-950 shadow-md">
+            All Skills (5)
+          </button>
+          <button type="button" data-skill-filter="frontend" class="skill-filter-btn px-5 py-2.5 rounded-2xl text-xs sm:text-sm font-semibold border border-slate-300 dark:border-slate-800 bg-white/80 dark:bg-slate-900/80 text-slate-700 dark:text-slate-300 hover:border-cyan-400">
+            Frontend (3)
+          </button>
+          <button type="button" data-skill-filter="backend-tools" class="skill-filter-btn px-5 py-2.5 rounded-2xl text-xs sm:text-sm font-semibold border border-slate-300 dark:border-slate-800 bg-white/80 dark:bg-slate-900/80 text-slate-700 dark:text-slate-300 hover:border-cyan-400">
+            Backend &amp; Tools (2)
+          </button>
+        </div>
+
+        <!-- Interactive Skill Cards Grid -->
+        <div id="skillsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 reveal">
+          <!-- HTML -->
+          <div data-skill-category="frontend" data-skill-name="HTML" class="skill-card theme-card tilt-card cursor-pointer rounded-3xl border p-6 hover:border-orange-500/60 shadow-lg">
+            <div class="flex items-center justify-between mb-4">
+              <div class="w-12 h-12 rounded-2xl bg-orange-500/15 border border-orange-500/30 text-orange-500 flex items-center justify-center text-2xl">
+                <i class="fa-brands fa-html5"></i>
+              </div>
+              <span class="text-xs font-mono font-bold px-3 py-1 rounded-full bg-orange-500/10 text-orange-600 dark:text-orange-300">88%</span>
+            </div>
+            <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-2">HTML</h3>
+            <p class="text-sm text-slate-600 dark:text-slate-400 mb-4 leading-relaxed">
+              Semantic page architecture, accessible forms, SEO meta tags, and structured content.
+            </p>
+            <div class="flex flex-wrap gap-1.5 mb-5">
+              <span class="text-[11px] font-mono px-2 py-0.5 rounded-md bg-slate-200/70 dark:bg-slate-800 text-slate-700 dark:text-slate-300">Semantic Tags</span>
+              <span class="text-[11px] font-mono px-2 py-0.5 rounded-md bg-slate-200/70 dark:bg-slate-800 text-slate-700 dark:text-slate-300">Forms &amp; Inputs</span>
+              <span class="text-[11px] font-mono px-2 py-0.5 rounded-md bg-slate-200/70 dark:bg-slate-800 text-slate-700 dark:text-slate-300">Accessibility</span>
+            </div>
+            <div class="w-full h-2 rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden">
+              <div class="h-full rounded-full bg-gradient-to-r from-orange-500 to-amber-400 w-[88%]"></div>
+            </div>
+          </div>
+
+          <!-- CSS -->
+          <div data-skill-category="frontend" data-skill-name="CSS" class="skill-card theme-card tilt-card cursor-pointer rounded-3xl border p-6 hover:border-sky-500/60 shadow-lg">
+            <div class="flex items-center justify-between mb-4">
+              <div class="w-12 h-12 rounded-2xl bg-sky-500/15 border border-sky-500/30 text-sky-500 flex items-center justify-center text-2xl">
+                <i class="fa-brands fa-css3-alt"></i>
+              </div>
+              <span class="text-xs font-mono font-bold px-3 py-1 rounded-full bg-sky-500/10 text-sky-600 dark:text-sky-300">82%</span>
+            </div>
+            <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-2">CSS</h3>
+            <p class="text-sm text-slate-600 dark:text-slate-400 mb-4 leading-relaxed">
+              Modern Flexbox &amp; Grid systems, responsive breakpoints, glassmorphism, and keyframe transitions.
+            </p>
+            <div class="flex flex-wrap gap-1.5 mb-5">
+              <span class="text-[11px] font-mono px-2 py-0.5 rounded-md bg-slate-200/70 dark:bg-slate-800 text-slate-700 dark:text-slate-300">Flexbox &amp; Grid</span>
+              <span class="text-[11px] font-mono px-2 py-0.5 rounded-md bg-slate-200/70 dark:bg-slate-800 text-slate-700 dark:text-slate-300">Responsive UI</span>
+              <span class="text-[11px] font-mono px-2 py-0.5 rounded-md bg-slate-200/70 dark:bg-slate-800 text-slate-700 dark:text-slate-300">Animations</span>
+            </div>
+            <div class="w-full h-2 rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden">
+              <div class="h-full rounded-full bg-gradient-to-r from-sky-500 to-cyan-400 w-[82%]"></div>
+            </div>
+          </div>
+
+          <!-- JavaScript -->
+          <div data-skill-category="frontend" data-skill-name="JavaScript" class="skill-card theme-card tilt-card cursor-pointer rounded-3xl border p-6 hover:border-yellow-500/60 shadow-lg">
+            <div class="flex items-center justify-between mb-4">
+              <div class="w-12 h-12 rounded-2xl bg-yellow-500/15 border border-yellow-500/30 text-yellow-500 flex items-center justify-center text-2xl">
+                <i class="fa-brands fa-js"></i>
+              </div>
+              <span class="text-xs font-mono font-bold px-3 py-1 rounded-full bg-yellow-500/10 text-yellow-600 dark:text-yellow-300">74%</span>
+            </div>
+            <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-2">JavaScript</h3>
+            <p class="text-sm text-slate-600 dark:text-slate-400 mb-4 leading-relaxed">
+              Interactive DOM manipulation, event handling, localStorage persistence, and dynamic UI components.
+            </p>
+            <div class="flex flex-wrap gap-1.5 mb-5">
+              <span class="text-[11px] font-mono px-2 py-0.5 rounded-md bg-slate-200/70 dark:bg-slate-800 text-slate-700 dark:text-slate-300">ES6+ Syntax</span>
+              <span class="text-[11px] font-mono px-2 py-0.5 rounded-md bg-slate-200/70 dark:bg-slate-800 text-slate-700 dark:text-slate-300">DOM Events</span>
+              <span class="text-[11px] font-mono px-2 py-0.5 rounded-md bg-slate-200/70 dark:bg-slate-800 text-slate-700 dark:text-slate-300">LocalStorage</span>
+            </div>
+            <div class="w-full h-2 rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden">
+              <div class="h-full rounded-full bg-gradient-to-r from-yellow-400 to-amber-400 w-[74%]"></div>
+            </div>
+          </div>
+
+          <!-- Python -->
+          <div data-skill-category="backend-tools" data-skill-name="Python" class="skill-card theme-card tilt-card cursor-pointer rounded-3xl border p-6 hover:border-emerald-500/60 shadow-lg">
+            <div class="flex items-center justify-between mb-4">
+              <div class="w-12 h-12 rounded-2xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-500 flex items-center justify-center text-2xl">
+                <i class="fa-brands fa-python"></i>
+              </div>
+              <span class="text-xs font-mono font-bold px-3 py-1 rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-300">68%</span>
+            </div>
+            <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-2">Python</h3>
+            <p class="text-sm text-slate-600 dark:text-slate-400 mb-4 leading-relaxed">
+              Core programming fundamentals, problem solving, lists/dictionaries, and clean automation scripts.
+            </p>
+            <div class="flex flex-wrap gap-1.5 mb-5">
+              <span class="text-[11px] font-mono px-2 py-0.5 rounded-md bg-slate-200/70 dark:bg-slate-800 text-slate-700 dark:text-slate-300">Functions</span>
+              <span class="text-[11px] font-mono px-2 py-0.5 rounded-md bg-slate-200/70 dark:bg-slate-800 text-slate-700 dark:text-slate-300">Data Structures</span>
+              <span class="text-[11px] font-mono px-2 py-0.5 rounded-md bg-slate-200/70 dark:bg-slate-800 text-slate-700 dark:text-slate-300">Problem Solving</span>
+            </div>
+            <div class="w-full h-2 rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden">
+              <div class="h-full rounded-full bg-gradient-to-r from-emerald-500 to-teal-400 w-[68%]"></div>
+            </div>
+          </div>
+
+          <!-- GitHub -->
+          <div data-skill-category="backend-tools" data-skill-name="GitHub" class="skill-card theme-card tilt-card cursor-pointer rounded-3xl border p-6 hover:border-indigo-500/60 shadow-lg">
+            <div class="flex items-center justify-between mb-4">
+              <div class="w-12 h-12 rounded-2xl bg-indigo-500/15 border border-indigo-500/30 text-indigo-500 dark:text-indigo-300 flex items-center justify-center text-2xl">
+                <i class="fa-brands fa-github"></i>
+              </div>
+              <span class="text-xs font-mono font-bold px-3 py-1 rounded-full bg-indigo-500/10 text-indigo-600 dark:text-indigo-300">78%</span>
+            </div>
+            <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-2">GitHub</h3>
+            <p class="text-sm text-slate-600 dark:text-slate-400 mb-4 leading-relaxed">
+              Repository management, version control workflows, and deploying live sites with GitHub Pages.
+            </p>
+            <div class="flex flex-wrap gap-1.5 mb-5">
+              <span class="text-[11px] font-mono px-2 py-0.5 rounded-md bg-slate-200/70 dark:bg-slate-800 text-slate-700 dark:text-slate-300">Git Commits</span>
+              <span class="text-[11px] font-mono px-2 py-0.5 rounded-md bg-slate-200/70 dark:bg-slate-800 text-slate-700 dark:text-slate-300">Repositories</span>
+              <span class="text-[11px] font-mono px-2 py-0.5 rounded-md bg-slate-200/70 dark:bg-slate-800 text-slate-700 dark:text-slate-300">GitHub Pages</span>
+            </div>
+            <div class="w-full h-2 rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden">
+              <div class="h-full rounded-full bg-gradient-to-r from-indigo-500 to-purple-400 w-[78%]"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Skill Inspector Banner -->
+        <div id="skillInspectorBanner" class="mt-8 rounded-2xl border border-cyan-500/30 bg-cyan-500/10 px-5 py-4 flex flex-col sm:flex-row items-center justify-between gap-3 text-sm reveal">
+          <div class="flex items-center gap-3">
+            <i class="fa-solid fa-wand-magic-sparkles text-cyan-500 text-lg"></i>
+            <p id="skillInspectorText" class="text-slate-700 dark:text-slate-200">
+              <strong>Tip:</strong> Click on any skill card above to see how I apply it in real projects.
+            </p>
+          </div>
+          <span class="text-xs font-mono text-cyan-600 dark:text-cyan-300 shrink-0">Interactive Skill Matrix</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- 4. MY PROJECTS WITH FILTERS & INTERACTIVE MINI-APP DEMOS  -->
+    <!-- ========================================================= -->
+    <section id="projects" class="py-20 sm:py-28 px-4 sm:px-6 lg:px-8 border-t border-slate-200/80 dark:border-slate-800/70">
+      <div class="max-w-6xl mx-auto">
+        <div class="text-center mb-10 reveal">
+          <span class="text-xs font-mono uppercase tracking-widest text-cyan-600 dark:text-cyan-400">Projects Created During My Learning Journey</span>
+          <h2 class="text-3xl sm:text-5xl font-extrabold text-slate-900 dark:text-white mt-2">My Projects</h2>
+          <p class="text-slate-600 dark:text-slate-400 max-w-xl mx-auto mt-3 text-sm sm:text-base">
+            Launch interactive live mini-apps inside the preview modal or visit the live hosted site.
+          </p>
+        </div>
+
+        <!-- Project Category Filter Pills -->
+        <div class="flex flex-wrap items-center justify-center gap-2.5 mb-12 reveal">
+          <button type="button" data-project-filter="all" class="project-filter-btn active px-5 py-2.5 rounded-2xl text-xs sm:text-sm font-bold bg-gradient-to-r from-cyan-400 to-indigo-400 text-slate-950 shadow-md">
+            All Projects
+          </button>
+          <button type="button" data-project-filter="portfolio" class="project-filter-btn px-5 py-2.5 rounded-2xl text-xs sm:text-sm font-semibold border border-slate-300 dark:border-slate-800 bg-white/80 dark:bg-slate-900/80 text-slate-700 dark:text-slate-300 hover:border-cyan-400">
+            Portfolio
+          </button>
+          <button type="button" data-project-filter="web-design" class="project-filter-btn px-5 py-2.5 rounded-2xl text-xs sm:text-sm font-semibold border border-slate-300 dark:border-slate-800 bg-white/80 dark:bg-slate-900/80 text-slate-700 dark:text-slate-300 hover:border-cyan-400">
+            Web Design
+          </button>
+          <button type="button" data-project-filter="frontend-app" class="project-filter-btn px-5 py-2.5 rounded-2xl text-xs sm:text-sm font-semibold border border-slate-300 dark:border-slate-800 bg-white/80 dark:bg-slate-900/80 text-slate-700 dark:text-slate-300 hover:border-cyan-400">
+            Frontend App
+          </button>
+        </div>
+
+        <!-- Project Cards Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 reveal">
+          <!-- Project 1: Personal Portfolio -->
+          <article data-project-category="portfolio" class="project-card theme-card tilt-card flex flex-col rounded-3xl border overflow-hidden hover:border-cyan-500/60 shadow-xl">
+            <div class="h-48 bg-gradient-to-br from-cyan-950 via-slate-900 to-indigo-950 p-6 flex flex-col justify-between border-b border-slate-800 relative overflow-hidden">
+              <div class="flex items-center justify-between z-10">
+                <span class="w-11 h-11 rounded-2xl bg-cyan-500/20 border border-cyan-400/30 text-cyan-300 flex items-center justify-center text-lg">
+                  <i class="fa-solid fa-laptop-code"></i>
+                </span>
+                <span class="text-xs font-mono px-3 py-1 rounded-full bg-slate-950/80 text-cyan-300 border border-cyan-500/30">Live on GitHub</span>
+              </div>
+              <div class="z-10">
+                <p class="font-mono text-xs text-cyan-300">tanishcoder123.github.io</p>
+                <p class="text-[11px] text-slate-400 mt-0.5">Personal Brand &amp; Visitor Profile</p>
+              </div>
+            </div>
+
+            <div class="p-6 flex-1 flex flex-col justify-between">
+              <div>
+                <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-2.5">Personal Portfolio</h3>
+                <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed mb-5">
+                  A personal website to showcase my skills, projects and coding journey with interactive visitor sign-up modals.
+                </p>
+                <div class="flex flex-wrap gap-2 mb-6">
+                  <span class="text-xs font-mono px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300">HTML5</span>
+                  <span class="text-xs font-mono px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300">CSS3</span>
+                  <span class="text-xs font-mono px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300">JavaScript</span>
+                </div>
+              </div>
+
+              <div class="flex items-center gap-2.5">
+                <a
+                  href="https://tanishcoder123.github.io/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="flex-1 py-3 px-4 rounded-2xl text-xs sm:text-sm font-bold text-slate-950 bg-gradient-to-r from-cyan-400 to-indigo-400 hover:from-cyan-300 hover:to-indigo-300 transition-all flex items-center justify-center gap-2 shadow-lg shadow-cyan-500/20"
+                >
+                  <span>Visit Website</span>
+                  <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
+                </a>
+                <button
+                  type="button"
+                  data-demo="portfolio"
+                  class="open-demo-btn py-3 px-3.5 rounded-2xl text-xs font-semibold border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:border-cyan-400 transition-colors"
+                  title="Inspect Architecture"
+                >
+                  <i class="fa-solid fa-code"></i>
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 2: Restaurant Website -->
+          <article data-project-category="web-design" class="project-card theme-card tilt-card flex flex-col rounded-3xl border overflow-hidden hover:border-amber-500/60 shadow-xl">
+            <div class="h-48 bg-gradient-to-br from-amber-950 via-slate-900 to-orange-950 p-6 flex flex-col justify-between border-b border-slate-800">
+              <div class="flex items-center justify-between">
+                <span class="w-11 h-11 rounded-2xl bg-amber-500/20 border border-amber-400/30 text-amber-300 flex items-center justify-center text-lg">
+                  <i class="fa-solid fa-utensils"></i>
+                </span>
+                <span class="text-xs font-mono px-3 py-1 rounded-full bg-slate-950/80 text-amber-300 border border-amber-500/30">Interactive App</span>
+              </div>
+              <div>
+                <p class="font-mono text-xs text-amber-300">Spice &amp; Craft Bistro</p>
+                <p class="text-[11px] text-slate-400 mt-0.5">Menu Tabs &amp; Table Order Demo</p>
+              </div>
+            </div>
+
+            <div class="p-6 flex-1 flex flex-col justify-between">
+              <div>
+                <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-2.5">Restaurant Website</h3>
+                <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed mb-5">
+                  A restaurant website concept with interactive menu categories, dish pricing, and responsive layout design.
+                </p>
+                <div class="flex flex-wrap gap-2 mb-6">
+                  <span class="text-xs font-mono px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300">HTML5</span>
+                  <span class="text-xs font-mono px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300">CSS Grid</span>
+                  <span class="text-xs font-mono px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300">Responsive</span>
+                </div>
+              </div>
+
+              <button
+                type="button"
+                data-demo="restaurant"
+                class="open-demo-btn w-full py-3 px-4 rounded-2xl text-xs sm:text-sm font-bold text-amber-700 dark:text-amber-200 border border-amber-500/40 bg-amber-500/15 hover:bg-amber-500/25 transition-all flex items-center justify-center gap-2"
+              >
+                <i class="fa-solid fa-play text-xs"></i>
+                <span>Launch Interactive Demo</span>
+              </button>
+            </div>
+          </article>
+
+          <!-- Project 3: Shopping Website -->
+          <article data-project-category="frontend-app" class="project-card theme-card tilt-card flex flex-col rounded-3xl border overflow-hidden hover:border-indigo-500/60 shadow-xl">
+            <div class="h-48 bg-gradient-to-br from-indigo-950 via-slate-900 to-purple-950 p-6 flex flex-col justify-between border-b border-slate-800">
+              <div class="flex items-center justify-between">
+                <span class="w-11 h-11 rounded-2xl bg-indigo-500/20 border border-indigo-400/30 text-indigo-300 flex items-center justify-center text-lg">
+                  <i class="fa-solid fa-bag-shopping"></i>
+                </span>
+                <span class="text-xs font-mono px-3 py-1 rounded-full bg-slate-950/80 text-indigo-300 border border-indigo-500/30">Interactive App</span>
+              </div>
+              <div>
+                <p class="font-mono text-xs text-indigo-300">ShopNova Storefront</p>
+                <p class="text-[11px] text-slate-400 mt-0.5">Product Filters &amp; Live Cart Demo</p>
+              </div>
+            </div>
+
+            <div class="p-6 flex-1 flex flex-col justify-between">
+              <div>
+                <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-2.5">Shopping Website</h3>
+                <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed mb-5">
+                  A shopping website interface created for learning frontend development with working cart state and checkout.
+                </p>
+                <div class="flex flex-wrap gap-2 mb-6">
+                  <span class="text-xs font-mono px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300">HTML</span>
+                  <span class="text-xs font-mono px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300">CSS</span>
+                  <span class="text-xs font-mono px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300">JavaScript</span>
+                </div>
+              </div>
+
+              <button
+                type="button"
+                data-demo="shopping"
+                class="open-demo-btn w-full py-3 px-4 rounded-2xl text-xs sm:text-sm font-bold text-indigo-700 dark:text-indigo-200 border border-indigo-500/40 bg-indigo-500/15 hover:bg-indigo-500/25 transition-all flex items-center justify-center gap-2"
+              >
+                <i class="fa-solid fa-play text-xs"></i>
+                <span>Launch Interactive Demo</span>
+              </button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- 5. CONTACT & PUBLIC VISITOR GUESTBOOK WALL                -->
+    <!-- ========================================================= -->
+    <section id="contact" class="py-20 sm:py-28 px-4 sm:px-6 lg:px-8 border-t border-slate-200/80 dark:border-slate-800/70 bg-slate-100/50 dark:bg-slate-950/40">
+      <div class="max-w-6xl mx-auto">
+        <div class="text-center mb-14 reveal">
+          <span class="text-xs font-mono uppercase tracking-widest text-cyan-600 dark:text-cyan-400">Say Hello &amp; Leave Your Mark</span>
+          <h2 class="text-3xl sm:text-5xl font-extrabold text-slate-900 dark:text-white mt-2">Contact &amp; Visitor Guestbook</h2>
+          <p class="text-slate-600 dark:text-slate-400 max-w-xl mx-auto mt-3 text-sm sm:text-base">
+            Connect with me on GitHub or sign the Visitor Guestbook to see your message appear live on the wall!
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start reveal">
+          <!-- Left Direct Connect Card -->
+          <div class="lg:col-span-5 theme-card rounded-3xl border p-6 sm:p-8 shadow-xl space-y-6">
+            <div>
+              <span class="inline-block px-3 py-1 rounded-full text-xs font-mono bg-cyan-500/15 text-cyan-600 dark:text-cyan-300 border border-cyan-500/25 mb-3">
+                Let's Collaborate
+              </span>
+              <h3 class="text-2xl font-bold text-slate-900 dark:text-white">Get In Touch</h3>
+              <p class="text-sm text-slate-600 dark:text-slate-400 mt-2 leading-relaxed">
+                Have feedback on my projects, coding tips, or want to collaborate on a beginner-friendly web project? Sign the guestbook or check out my GitHub!
+              </p>
+            </div>
+
+            <div class="space-y-3">
+              <a
+                href="https://github.com/tanishcoder123"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="flex items-center justify-between p-4 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white/70 dark:bg-slate-900/70 hover:border-cyan-400 transition-colors"
+              >
+                <div class="flex items-center gap-3">
+                  <div class="w-10 h-10 rounded-xl bg-slate-900 text-white flex items-center justify-center text-lg">
+                    <i class="fa-brands fa-github"></i>
+                  </div>
+                  <div>
+                    <div class="text-sm font-bold text-slate-900 dark:text-white">GitHub Profile</div>
+                    <div class="text-xs font-mono text-slate-500">@tanishcoder123</div>
+                  </div>
+                </div>
+                <i class="fa-solid fa-arrow-up-right-from-square text-xs text-slate-400"></i>
+              </a>
+
+              <a
+                href="https://tanishcoder123.github.io/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="flex items-center justify-between p-4 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white/70 dark:bg-slate-900/70 hover:border-cyan-400 transition-colors"
+              >
+                <div class="flex items-center gap-3">
+                  <div class="w-10 h-10 rounded-xl bg-cyan-500/15 text-cyan-600 dark:text-cyan-300 flex items-center justify-center text-lg">
+                    <i class="fa-solid fa-globe"></i>
+                  </div>
+                  <div>
+                    <div class="text-sm font-bold text-slate-900 dark:text-white">Original Live Site</div>
+                    <div class="text-xs font-mono text-slate-500">tanishcoder123.github.io</div>
+                  </div>
+                </div>
+                <i class="fa-solid fa-arrow-up-right-from-square text-xs text-slate-400"></i>
+              </a>
+            </div>
+
+            <button
+              id="guestbookSignBtn"
+              type="button"
+              class="w-full py-3.5 px-5 rounded-2xl text-sm font-bold text-slate-950 bg-gradient-to-r from-cyan-400 to-indigo-400 hover:from-cyan-300 hover:to-indigo-300 shadow-lg shadow-cyan-500/20 transition-all flex items-center justify-center gap-2"
+            >
+              <i class="fa-solid fa-signature"></i>
+              <span>Sign Visitor Guestbook</span>
+            </button>
+          </div>
+
+          <!-- Right Live Visitor Guestbook Wall -->
+          <div class="lg:col-span-7 theme-card rounded-3xl border p-6 sm:p-8 shadow-xl">
+            <div class="flex items-center justify-between mb-6 pb-4 border-b border-slate-200 dark:border-slate-800">
+              <div>
+                <h3 class="text-xl font-bold text-slate-900 dark:text-white flex items-center gap-2">
+                  <i class="fa-solid fa-comments text-cyan-500"></i>
+                  <span>Visitor Guestbook Wall</span>
+                </h3>
+                <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Recent notes left by portfolio visitors</p>
+              </div>
+              <span id="guestbookCountBadge" class="text-xs font-mono px-3 py-1 rounded-full bg-cyan-500/15 text-cyan-600 dark:text-cyan-300 border border-cyan-500/25">
+                3 Notes
+              </span>
+            </div>
+
+            <div id="guestbookFeed" class="space-y-4 max-h-[420px] overflow-y-auto pr-1"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========================================================= -->
+  <!-- 6. FOOTER                                                 -->
+  <!-- ========================================================= -->
+  <footer class="border-t border-slate-200 dark:border-slate-800/80 bg-white dark:bg-[#050810] py-10 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
+      <p class="text-sm text-slate-600 dark:text-slate-400">
+        &copy; 2026 Tanish Kumar | Built with HTML, CSS &amp; JavaScript
+      </p>
+      <div class="flex items-center gap-4 text-slate-500 dark:text-slate-400">
+        <a href="#home" class="text-xs hover:text-cyan-500 transition-colors">Home</a>
+        <a href="#skills" class="text-xs hover:text-cyan-500 transition-colors">Skills</a>
+        <a href="#projects" class="text-xs hover:text-cyan-500 transition-colors">Projects</a>
+        <a href="#home" aria-label="Back to top" class="text-xs font-mono px-3 py-1.5 rounded-xl border border-slate-200 dark:border-slate-800 hover:border-cyan-400 hover:text-cyan-500 transition-colors">
+          Top <i class="fa-solid fa-arrow-up ml-1"></i>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ========================================================= -->
+  <!-- MODAL 1: WELCOME ! VISITOR SIGN-UP MODAL                  -->
+  <!-- ========================================================= -->
+  <div
+    id="welcomeModal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="welcomeModalTitle"
+    class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/80 backdrop-blur-md"
+  >
+    <div class="relative w-full max-w-md rounded-3xl border border-slate-200 dark:border-slate-700/90 bg-white dark:bg-slate-900 p-6 sm:p-8 shadow-2xl">
+      <button
+        id="closeWelcomeModalBtn"
+        type="button"
+        aria-label="Close Welcome Modal"
+        class="absolute top-4 right-4 w-9 h-9 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white flex items-center justify-center text-xl leading-none"
+      >
+        &times;
+      </button>
+
+      <div class="mb-6">
+        <span class="inline-block px-3 py-1 rounded-full text-xs font-mono bg-cyan-500/15 text-cyan-600 dark:text-cyan-300 border border-cyan-500/30 mb-3">
+          Visitor Check-In
+        </span>
+        <h3 id="welcomeModalTitle" class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white">
+          Welcome !
+        </h3>
+        <p class="text-sm text-slate-600 dark:text-slate-400 mt-1">
+          Sign up to visit my portfolio and save your visitor profile.
+        </p>
+      </div>
+
+      <form id="visitorSignUpForm" class="space-y-4">
+        <div>
+          <label for="visitorName" class="block text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300 mb-1.5">
+            Name
+          </label>
+          <input
+            id="visitorName"
+            type="text"
+            required
+            placeholder="Enter your name"
+            class="w-full rounded-2xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 px-4 py-3 text-sm text-slate-900 dark:text-white placeholder-slate-400 focus:border-cyan-400 focus:outline-none"
+          />
+        </div>
+
+        <div>
+          <label for="visitorEmail" class="block text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300 mb-1.5">
+            Email
+          </label>
+          <input
+            id="visitorEmail"
+            type="email"
+            required
+            placeholder="you@example.com"
+            class="w-full rounded-2xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 px-4 py-3 text-sm text-slate-900 dark:text-white placeholder-slate-400 focus:border-cyan-400 focus:outline-none"
+          />
+        </div>
+
+        <div>
+          <label for="visitorDate" class="block text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300 mb-1.5">
+            Date
+          </label>
+          <input
+            id="visitorDate"
+            type="date"
+            required
+            class="w-full rounded-2xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 px-4 py-3 text-sm text-slate-900 dark:text-white focus:border-cyan-400 focus:outline-none"
+          />
+        </div>
+
+        <div>
+          <label for="visitorMessage" class="block text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300 mb-1.5">
+            Message
+          </label>
+          <textarea
+            id="visitorMessage"
+            rows="3"
+            required
+            placeholder="Write a message for Tanish..."
+            class="w-full rounded-2xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 px-4 py-3 text-sm text-slate-900 dark:text-white placeholder-slate-400 focus:border-cyan-400 focus:outline-none resize-none"
+          ></textarea>
+        </div>
+
+        <label class="flex items-center gap-2.5 text-xs text-slate-600 dark:text-slate-400 cursor-pointer select-none">
+          <input id="postToGuestbookCheck" type="checkbox" checked class="w-4 h-4 rounded accent-cyan-500" />
+          <span>Also display my message on the public Visitor Guestbook wall</span>
+        </label>
+
+        <div class="pt-2 flex items-center gap-3">
+          <button
+            type="submit"
+            class="flex-1 py-3.5 px-5 rounded-2xl text-sm font-bold text-slate-950 bg-gradient-to-r from-cyan-400 to-indigo-400 hover:from-cyan-300 hover:to-indigo-300 shadow-lg shadow-cyan-500/20 transition-all"
+          >
+            Sign Up
+          </button>
+          <button
+            id="skipWelcomeBtn"
+            type="button"
+            class="py-3.5 px-4 rounded-2xl text-sm font-medium text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white border border-slate-200 dark:border-slate-800 transition-colors"
+          >
+            Skip
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- MODAL 2: MY PROFILE (SAVED VISITOR INFORMATION)           -->
+  <!-- ========================================================= -->
+  <div
+    id="profileModal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="profileModalTitle"
+    class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/80 backdrop-blur-md"
+  >
+    <div class="relative w-full max-w-md rounded-3xl border border-slate-200 dark:border-slate-700/90 bg-white dark:bg-slate-900 p-6 sm:p-8 shadow-2xl">
+      <button
+        id="closeProfileModalBtn"
+        type="button"
+        aria-label="Close Profile Modal"
+        class="absolute top-4 right-4 w-9 h-9 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white flex items-center justify-center text-xl leading-none"
+      >
+        &times;
+      </button>
+
+      <div class="mb-6">
+        <h3 id="profileModalTitle" class="text-2xl font-extrabold text-slate-900 dark:text-white">
+          My Profile
+        </h3>
+        <p class="text-sm text-slate-600 dark:text-slate-400 mt-1">
+          Your saved visitor information.
+        </p>
+      </div>
+
+      <div id="profileContent"></div>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- MODAL 3: INTERACTIVE PROJECT MINI-APP PREVIEW MODAL       -->
+  <!-- ========================================================= -->
+  <div
+    id="projectDemoModal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="demoModalTitle"
+    class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/85 backdrop-blur-md"
+  >
+    <div class="relative w-full max-w-3xl rounded-3xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 overflow-hidden shadow-2xl">
+      <div class="flex items-center justify-between px-6 py-4 border-b border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950/80">
+        <div>
+          <span id="demoModalBadge" class="text-xs font-mono text-cyan-600 dark:text-cyan-400 uppercase tracking-wider">Interactive Mini-App</span>
+          <h3 id="demoModalTitle" class="text-lg sm:text-xl font-bold text-slate-900 dark:text-white">Project Preview</h3>
+        </div>
+        <button
+          id="closeDemoModalBtn"
+          type="button"
+          aria-label="Close Demo Modal"
+          class="w-9 h-9 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 flex items-center justify-center text-xl leading-none"
+        >
+          &times;
+        </button>
+      </div>
+      <div id="demoModalBody" class="p-6 max-h-[78vh] overflow-y-auto"></div>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- APPLICATION JAVASCRIPT                                    -->
+  <!-- ========================================================= -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const STORAGE_VISITOR = 'tanish_pro_visitor_v1';
+      const STORAGE_GUESTBOOK = 'tanish_pro_guestbook_v1';
+      const STORAGE_THEME = 'tanish_pro_theme_v1';
+      const SESSION_WELCOME = 'tanish_pro_welcome_seen';
+
+      // ---------------------------------------------------------
+      // 1. THEME SWITCHER (DARK / LIGHT)
+      // ---------------------------------------------------------
+      const htmlEl = document.documentElement;
+      const themeToggleBtn = document.getElementById('themeToggleBtn');
+      const themeIcon = document.getElementById('themeIcon');
+
+      function applyTheme(mode) {
+        if (mode === 'light') {
+          htmlEl.classList.remove('dark');
+          themeIcon.className = 'fa-solid fa-moon text-base text-indigo-600';
+        } else {
+          htmlEl.classList.add('dark');
+          themeIcon.className = 'fa-solid fa-sun text-base text-amber-300';
+        }
+        localStorage.setItem(STORAGE_THEME, mode);
+      }
+
+      const savedTheme = localStorage.getItem(STORAGE_THEME) || 'dark';
+      applyTheme(savedTheme);
+
+      themeToggleBtn.addEventListener('click', () => {
+        const nextTheme = htmlEl.classList.contains('dark') ? 'light' : 'dark';
+        applyTheme(nextTheme);
+      });
+
+      // ---------------------------------------------------------
+      // 2. SCROLL PROGRESS BAR & CURSOR GLOW
+      // ---------------------------------------------------------
+      const scrollProgressBar = document.getElementById('scrollProgressBar');
+      const cursorGlow = document.getElementById('cursorGlow');
+
+      window.addEventListener('scroll', () => {
+        const scrollTop = window.scrollY;
+        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const pct = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+        scrollProgressBar.style.width = `${pct}%`;
+      }, { passive: true });
+
+      window.addEventListener('mousemove', (e) => {
+        if (cursorGlow) {
+          cursorGlow.style.left = `${e.clientX}px`;
+          cursorGlow.style.top = `${e.clientY}px`;
+        }
+      }, { passive: true });
+
+      // ---------------------------------------------------------
+      // 3. HERO PARTICLE CONSTELLATION CANVAS
+      // ---------------------------------------------------------
+      const canvas = document.getElementById('heroParticles');
+      const ctx = canvas.getContext('2d');
+      let particles = [];
+      let mouse = { x: null, y: null };
+
+      function resizeCanvas() {
+        const heroSection = document.getElementById('home');
+        canvas.width = heroSection.offsetWidth;
+        canvas.height = heroSection.offsetHeight;
+        initParticles();
+      }
+
+      function initParticles() {
+        const count = Math.min(55, Math.floor((canvas.width * canvas.height) / 18000));
+        particles = [];
+        for (let i = 0; i < count; i++) {
+          particles.push({
+            x: Math.random() * canvas.width,
+            y: Math.random() * canvas.height,
+            vx: (Math.random() - 0.5) * 0.55,
+            vy: (Math.random() - 0.5) * 0.55,
+            r: Math.random() * 2 + 1.2,
+          });
+        }
+      }
+
+      window.addEventListener('mousemove', (e) => {
+        const rect = canvas.getBoundingClientRect();
+        mouse.x = e.clientX - rect.left;
+        mouse.y = e.clientY - rect.top;
+      }, { passive: true });
+
+      function animateParticles() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        const isDark = htmlEl.classList.contains('dark');
+        const dotColor = isDark ? 'rgba(34, 211, 238, 0.55)' : 'rgba(2, 132, 199, 0.45)';
+        const lineRgb = isDark ? '34, 211, 238' : '79, 70, 229';
+
+        for (let i = 0; i < particles.length; i++) {
+          const p = particles[i];
+          p.x += p.vx;
+          p.y += p.vy;
+
+          if (p.x < 0 || p.x > canvas.width) p.vx *= -1;
+          if (p.y < 0 || p.y > canvas.height) p.vy *= -1;
+
+          // Subtle mouse repulsion/attraction
+          if (mouse.x !== null && mouse.y !== null) {
+            const dx = mouse.x - p.x;
+            const dy = mouse.y - p.y;
+            const dist = Math.hypot(dx, dy);
+            if (dist < 130 && dist > 0) {
+              p.x -= (dx / dist) * 0.6;
+              p.y -= (dy / dist) * 0.6;
+            }
+          }
+
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fillStyle = dotColor;
+          ctx.fill();
+
+          for (let j = i + 1; j < particles.length; j++) {
+            const p2 = particles[j];
+            const dist = Math.hypot(p.x - p2.x, p.y - p2.y);
+            if (dist < 125) {
+              ctx.beginPath();
+              ctx.moveTo(p.x, p.y);
+              ctx.lineTo(p2.x, p2.y);
+              ctx.strokeStyle = `rgba(${lineRgb}, ${(1 - dist / 125) * 0.22})`;
+              ctx.lineWidth = 1;
+              ctx.stroke();
+            }
+          }
+        }
+        requestAnimationFrame(animateParticles);
+      }
+
+      window.addEventListener('resize', resizeCanvas);
+      resizeCanvas();
+      animateParticles();
+
+      // ---------------------------------------------------------
+      // 4. ROLE TYPING ANIMATION
+      // ---------------------------------------------------------
+      const roles = [
+        'Beginner Web Developer',
+        'Frontend Enthusiast',
+        'Python Explorer',
+        'Aspiring Software Engineer',
+      ];
+      const typedRoleText = document.getElementById('typedRoleText');
+      let roleIdx = 0;
+      let charIdx = roles[0].length;
+      let isDeleting = true;
+
+      function typeLoop() {
+        const currentRole = roles[roleIdx];
+        if (isDeleting) {
+          charIdx--;
+          typedRoleText.textContent = currentRole.substring(0, charIdx);
+          if (charIdx === 0) {
+            isDeleting = false;
+            roleIdx = (roleIdx + 1) % roles.length;
+            setTimeout(typeLoop, 350);
+            return;
+          }
+          setTimeout(typeLoop, 42);
+        } else {
+          charIdx++;
+          typedRoleText.textContent = currentRole.substring(0, charIdx);
+          if (charIdx === currentRole.length) {
+            isDeleting = true;
+            setTimeout(typeLoop, 1800);
+            return;
+          }
+          setTimeout(typeLoop, 75);
+        }
+      }
+      setTimeout(typeLoop, 1600);
+
+      // ---------------------------------------------------------
+      // 5. TERMINAL JSON COPY & STATUS PING
+      // ---------------------------------------------------------
+      document.getElementById('copyJsonBtn').addEventListener('click', () => {
+        const jsonText = JSON.stringify({
+          name: 'Tanish Kumar',
+          location: 'India',
+          role: 'Aspiring Software Engineer',
+          stack: ['HTML5', 'CSS3', 'JavaScript', 'Python', 'GitHub'],
+          status: 'Building & Learning Daily 🚀',
+        }, null, 2);
+
+        const textarea = document.createElement('textarea');
+        textarea.value = jsonText;
+        document.body.appendChild(textarea);
+        textarea.select();
+        document.execCommand('copy');
+        document.body.removeChild(textarea);
+        showToast('Copied tanish.json to clipboard!');
+      });
+
+      document.getElementById('runTerminalPingBtn').addEventListener('click', () => {
+        const out = document.getElementById('terminalPingOutput');
+        out.textContent = '200 OK • Ready to code!';
+        showToast('Status check passed: Tanish is online & coding!');
+        setTimeout(() => {
+          out.textContent = 'Run status check';
+        }, 3000);
+      });
+
+      // ---------------------------------------------------------
+      // 6. SCROLL REVEAL & ANIMATED STATS COUNTERS
+      // ---------------------------------------------------------
+      let countersAnimated = false;
+      const revealObserver = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            if (entry.target.contains(document.getElementById('statsContainer')) && !countersAnimated) {
+              countersAnimated = true;
+              document.querySelectorAll('.stat-counter').forEach((counter) => {
+                const target = parseInt(counter.getAttribute('data-target'), 10);
+                let current = 0;
+                const step = Math.max(1, Math.ceil(target / 40));
+                const timer = setInterval(() => {
+                  current += step;
+                  if (current >= target) {
+                    counter.textContent = target;
+                    clearInterval(timer);
+                  } else {
+                    counter.textContent = current;
+                  }
+                }, 30);
+              });
+            }
+          }
+        });
+      }, { threshold: 0.14 });
+
+      document.querySelectorAll('.reveal').forEach((el) => revealObserver.observe(el));
+
+      // ---------------------------------------------------------
+      // 7. 3D TILT HOVER EFFECT ON CARDS (DESKTOP)
+      // ---------------------------------------------------------
+      document.querySelectorAll('.tilt-card').forEach((card) => {
+        card.addEventListener('mousemove', (e) => {
+          if (window.innerWidth < 1024) return;
+          const rect = card.getBoundingClientRect();
+          const x = e.clientX - rect.left;
+          const y = e.clientY - rect.top;
+          const rotateX = ((y - rect.height / 2) / rect.height) * -6;
+          const rotateY = ((x - rect.width / 2) / rect.width) * 6;
+          card.style.transform = `perspective(900px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-4px)`;
         });
 
-        // SAVE LOCALLY
+        card.addEventListener('mouseleave', () => {
+          card.style.transform = '';
+        });
+      });
 
-        localStorage.setItem(KEY,JSON.stringify(user));
+      // ---------------------------------------------------------
+      // 8. INTERACTIVE SKILLS FILTER & INSPECTOR
+      // ---------------------------------------------------------
+      const skillInsights = {
+        HTML: 'HTML5: Used to structure every page with semantic <header>, <section>, <article>, and accessible modal forms.',
+        CSS: 'CSS3: Used for responsive Flexbox/Grid layouts, dark/light CSS variables, custom scrollbars, and hover animations.',
+        JavaScript: 'JavaScript: Powers the particle canvas, live typing effect, filter tabs, shopping cart demo, and localStorage visitor profile.',
+        Python: 'Python: Used for building problem-solving logic, loops, functions, and exploring backend fundamentals.',
+        GitHub: 'GitHub: Used to host repositories, track daily commits, and deploy live sites via GitHub Pages.',
+      };
 
-        profileBtn.style.display = "inline-flex";
+      document.querySelectorAll('.skill-filter-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const filter = btn.getAttribute('data-skill-filter');
+          document.querySelectorAll('.skill-filter-btn').forEach((b) => {
+            b.className = 'skill-filter-btn px-5 py-2.5 rounded-2xl text-xs sm:text-sm font-semibold border border-slate-300 dark:border-slate-800 bg-white/80 dark:bg-slate-900/80 text-slate-700 dark:text-slate-300 hover:border-cyan-400';
+          });
+          btn.className = 'skill-filter-btn active px-5 py-2.5 rounded-2xl text-xs sm:text-sm font-bold bg-gradient-to-r from-cyan-400 to-indigo-400 text-slate-950 shadow-md';
 
-        closeModal();
-        signupForm.reset();
-        statusText.textContent = "";
+          document.querySelectorAll('.skill-card').forEach((card) => {
+            const cat = card.getAttribute('data-skill-category');
+            card.style.display = (filter === 'all' || cat === filter) ? 'block' : 'none';
+          });
+        });
+      });
 
-    }catch(error){
+      document.querySelectorAll('.skill-card').forEach((card) => {
+        card.addEventListener('click', () => {
+          const skillName = card.getAttribute('data-skill-name');
+          const insight = skillInsights[skillName];
+          if (insight) {
+            document.getElementById('skillInspectorText').innerHTML = `<strong>${skillName}:</strong> ${insight.split(': ')[1]}`;
+          }
+        });
+      });
 
-        statusText.textContent = "Something went wrong. Please try again.";
+      // ---------------------------------------------------------
+      // 9. PROJECTS FILTER & INTERACTIVE MINI-APPS IN MODAL
+      // ---------------------------------------------------------
+      document.querySelectorAll('.project-filter-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const filter = btn.getAttribute('data-project-filter');
+          document.querySelectorAll('.project-filter-btn').forEach((b) => {
+            b.className = 'project-filter-btn px-5 py-2.5 rounded-2xl text-xs sm:text-sm font-semibold border border-slate-300 dark:border-slate-800 bg-white/80 dark:bg-slate-900/80 text-slate-700 dark:text-slate-300 hover:border-cyan-400';
+          });
+          btn.className = 'project-filter-btn active px-5 py-2.5 rounded-2xl text-xs sm:text-sm font-bold bg-gradient-to-r from-cyan-400 to-indigo-400 text-slate-950 shadow-md';
 
-    }
+          document.querySelectorAll('.project-card').forEach((card) => {
+            const cat = card.getAttribute('data-project-category');
+            card.style.display = (filter === 'all' || cat === filter) ? 'flex' : 'none';
+          });
+        });
+      });
 
-    submitBtn.disabled = false;
-    submitBtn.textContent = "Sign Up";
+      const projectDemoModal = document.getElementById('projectDemoModal');
+      const demoModalBadge = document.getElementById('demoModalBadge');
+      const demoModalTitle = document.getElementById('demoModalTitle');
+      const demoModalBody = document.getElementById('demoModalBody');
 
-});
+      function openPortfolioArchitectureDemo() {
+        demoModalBadge.textContent = 'Project Breakdown';
+        demoModalTitle.textContent = 'Personal Portfolio — Architecture & Features';
+        demoModalBody.innerHTML = `
+          <div class="space-y-4">
+            <div class="p-4 rounded-2xl border border-cyan-500/30 bg-cyan-500/10 text-sm text-slate-700 dark:text-slate-200">
+              Built to showcase my skills, projects, and coding journey with zero external frameworks—pure semantic HTML, responsive CSS, and vanilla JavaScript.
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div class="p-4 rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950">
+                <h4 class="font-bold text-slate-900 dark:text-white text-sm mb-1">1. Visitor Check-In Modal</h4>
+                <p class="text-xs text-slate-500 dark:text-slate-400">Collects visitor Name, Email, Date, and Message and stores them in browser localStorage.</p>
+              </div>
+              <div class="p-4 rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950">
+                <h4 class="font-bold text-slate-900 dark:text-white text-sm mb-1">2. My Profile Viewer</h4>
+                <p class="text-xs text-slate-500 dark:text-slate-400">Lets returning visitors inspect, edit, or clear their saved profile anytime.</p>
+              </div>
+            </div>
+            <div class="pt-2 flex justify-end">
+              <a href="https://tanishcoder123.github.io/" target="_blank" rel="noopener noreferrer" class="px-5 py-2.5 rounded-xl text-xs font-bold text-slate-950 bg-gradient-to-r from-cyan-400 to-indigo-400">
+                Open Live GitHub Pages Site <i class="fa-solid fa-arrow-up-right-from-square ml-1"></i>
+              </a>
+            </div>
+          </div>
+        `;
+      }
 
-// BACK TO TOP
+      function openRestaurantMiniApp() {
+        demoModalBadge.textContent = 'Interactive Restaurant Mini-App';
+        demoModalTitle.textContent = 'Spice & Craft Bistro — Menu & Table Order';
 
-const topBtn = document.getElementById("topBtn");
+        const menuItems = [
+          { id: 1, cat: 'starters', name: 'Crispy Paneer Tikka', desc: 'Chargrilled cottage cheese with mint chutney', price: 11 },
+          { id: 2, cat: 'starters', name: 'Garlic Herb Bruschetta', desc: 'Toasted sourdough, heirloom tomatoes & basil', price: 9 },
+          { id: 3, cat: 'mains', name: 'Wood-Fired Margherita', desc: 'San Marzano tomato, fresh mozzarella & olive oil', price: 15 },
+          { id: 4, cat: 'mains', name: 'Truffle Alfredo Pasta', desc: 'Creamy parmesan linguine with roasted mushrooms', price: 17 },
+          { id: 5, cat: 'desserts', name: 'Molten Choco Lava Cake', desc: 'Warm dark chocolate cake with vanilla bean scoop', price: 8 },
+          { id: 6, cat: 'desserts', name: 'Classic Tiramisu Cup', desc: 'Espresso-soaked layers with mascarpone cream', price: 9 },
+        ];
 
-window.addEventListener("scroll",function(){
-    topBtn.style.display = window.scrollY > 300 ? "block" : "none";
-});
+        let activeCat = 'starters';
+        let orderTotal = 0;
+        let orderCount = 0;
 
-topBtn.addEventListener("click",function(){
-    window.scrollTo({
-        top:0,
-        behavior:"smooth"
+        function renderRestaurantUI() {
+          const filtered = menuItems.filter((item) => item.cat === activeCat);
+          demoModalBody.innerHTML = `
+            <div class="space-y-5">
+              <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-slate-200 dark:border-slate-800">
+                <div class="flex gap-2">
+                  ${['starters', 'mains', 'desserts'].map((c) => `
+                    <button type="button" data-menu-cat="${c}" class="rest-cat-btn px-4 py-2 rounded-xl text-xs font-bold capitalize transition-all ${activeCat === c ? 'bg-amber-400 text-slate-950' : 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300'}">
+                      ${c}
+                    </button>
+                  `).join('')}
+                </div>
+                <div class="text-xs font-mono px-3.5 py-2 rounded-xl bg-amber-500/15 text-amber-600 dark:text-amber-300 border border-amber-500/30">
+                  Table Order: <strong>${orderCount}</strong> items ($${orderTotal})
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                ${filtered.map((item) => `
+                  <div class="p-4 rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 flex flex-col justify-between gap-3">
+                    <div class="flex justify-between items-start gap-2">
+                      <div>
+                        <h4 class="font-bold text-sm text-slate-900 dark:text-white">${item.name}</h4>
+                        <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">${item.desc}</p>
+                      </div>
+                      <span class="font-mono font-bold text-sm text-amber-500">$${item.price}</span>
+                    </div>
+                    <button type="button" data-add-dish="${item.price}" class="add-dish-btn w-full py-2 rounded-xl text-xs font-semibold bg-amber-500/15 hover:bg-amber-500/25 text-amber-700 dark:text-amber-300 border border-amber-500/30 transition-colors">
+                      + Add to Table Order
+                    </button>
+                  </div>
+                `).join('')}
+              </div>
+
+              <div class="flex flex-col sm:flex-row items-center justify-between gap-3 pt-3 border-t border-slate-200 dark:border-slate-800">
+                <span class="text-xs text-slate-500">Simulated interactive menu &amp; table order state</span>
+                <button id="reserveTableBtn" type="button" class="w-full sm:w-auto px-5 py-2.5 rounded-xl text-xs font-bold text-slate-950 bg-amber-400 hover:bg-amber-300">
+                  Confirm Table Reservation ($${orderTotal})
+                </button>
+              </div>
+            </div>
+          `;
+
+          demoModalBody.querySelectorAll('.rest-cat-btn').forEach((btn) => {
+            btn.addEventListener('click', () => {
+              activeCat = btn.getAttribute('data-menu-cat');
+              renderRestaurantUI();
+            });
+          });
+
+          demoModalBody.querySelectorAll('.add-dish-btn').forEach((btn) => {
+            btn.addEventListener('click', () => {
+              orderTotal += Number(btn.getAttribute('data-add-dish'));
+              orderCount += 1;
+              renderRestaurantUI();
+            });
+          });
+
+          document.getElementById('reserveTableBtn').addEventListener('click', () => {
+            showToast(`Table reservation confirmed! (${orderCount} items, $${orderTotal})`);
+            orderCount = 0;
+            orderTotal = 0;
+            renderRestaurantUI();
+          });
+        }
+
+        renderRestaurantUI();
+      }
+
+      function openShoppingMiniApp() {
+        demoModalBadge.textContent = 'Interactive E-Commerce Mini-App';
+        demoModalTitle.textContent = 'ShopNova — Storefront & Cart Demo';
+
+        const products = [
+          { id: 'p1', cat: 'audio', name: 'Studio ANC Headphones', price: 79, icon: 'fa-headphones' },
+          { id: 'p2', cat: 'gear', name: 'RGB Mechanical Keyboard', price: 95, icon: 'fa-keyboard' },
+          { id: 'p3', cat: 'wearables', name: 'Pulse Smart Watch', price: 110, icon: 'fa-clock' },
+          { id: 'p4', cat: 'gear', name: 'Ergonomic Wireless Mouse', price: 45, icon: 'fa-computer-mouse' },
+        ];
+
+        let filter = 'all';
+        let cart = [];
+
+        function renderShopUI() {
+          const shown = filter === 'all' ? products : products.filter((p) => p.cat === filter);
+          const total = cart.reduce((sum, item) => sum + item.price, 0);
+
+          demoModalBody.innerHTML = `
+            <div class="space-y-5">
+              <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-slate-200 dark:border-slate-800">
+                <div class="flex flex-wrap gap-2">
+                  ${['all', 'audio', 'gear', 'wearables'].map((c) => `
+                    <button type="button" data-shop-cat="${c}" class="shop-cat-btn px-3.5 py-1.5 rounded-xl text-xs font-bold capitalize ${filter === c ? 'bg-indigo-500 text-white' : 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300'}">
+                      ${c}
+                    </button>
+                  `).join('')}
+                </div>
+                <div class="text-xs font-mono px-3.5 py-2 rounded-xl bg-indigo-500/15 text-indigo-600 dark:text-indigo-300 border border-indigo-500/30">
+                  Cart: <strong>${cart.length}</strong> items • Total: <strong>$${total}</strong>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                ${shown.map((p) => `
+                  <div class="p-4 rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 flex items-center justify-between gap-4">
+                    <div class="flex items-center gap-3.5">
+                      <div class="w-12 h-12 rounded-2xl bg-indigo-500/15 text-indigo-500 flex items-center justify-center text-lg shrink-0">
+                        <i class="fa-solid ${p.icon}"></i>
+                      </div>
+                      <div>
+                        <h4 class="font-bold text-sm text-slate-900 dark:text-white">${p.name}</h4>
+                        <span class="font-mono text-xs text-cyan-600 dark:text-cyan-400 font-bold">$${p.price}.00</span>
+                      </div>
+                    </div>
+                    <button type="button" data-buy-id="${p.id}" class="buy-item-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-indigo-500 hover:bg-indigo-400 text-white shrink-0">
+                      + Add
+                    </button>
+                  </div>
+                `).join('')}
+              </div>
+
+              <div class="flex flex-col sm:flex-row items-center justify-between gap-3 pt-3 border-t border-slate-200 dark:border-slate-800">
+                <button id="clearShopCartBtn" type="button" class="text-xs font-mono text-slate-500 hover:text-rose-500">
+                  Clear Cart
+                </button>
+                <button id="checkoutShopBtn" type="button" class="w-full sm:w-auto px-6 py-2.5 rounded-xl text-xs font-bold text-white bg-gradient-to-r from-indigo-500 to-cyan-500 hover:opacity-95">
+                  Simulate Checkout ($${total})
+                </button>
+              </div>
+            </div>
+          `;
+
+          demoModalBody.querySelectorAll('.shop-cat-btn').forEach((btn) => {
+            btn.addEventListener('click', () => {
+              filter = btn.getAttribute('data-shop-cat');
+              renderShopUI();
+            });
+          });
+
+          demoModalBody.querySelectorAll('.buy-item-btn').forEach((btn) => {
+            btn.addEventListener('click', () => {
+              const id = btn.getAttribute('data-buy-id');
+              const prod = products.find((item) => item.id === id);
+              if (prod) {
+                cart.push(prod);
+                renderShopUI();
+              }
+            });
+          });
+
+          document.getElementById('clearShopCartBtn').addEventListener('click', () => {
+            cart = [];
+            renderShopUI();
+          });
+
+          document.getElementById('checkoutShopBtn').addEventListener('click', () => {
+            if (cart.length === 0) {
+              showToast('Add at least one item to test checkout!');
+              return;
+            }
+            showToast(`Order placed for ${cart.length} item(s) — $${total}!`);
+            cart = [];
+            renderShopUI();
+          });
+        }
+
+        renderShopUI();
+      }
+
+      document.querySelectorAll('.open-demo-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const type = btn.getAttribute('data-demo');
+          if (type === 'portfolio') openPortfolioArchitectureDemo();
+          if (type === 'restaurant') openRestaurantMiniApp();
+          if (type === 'shopping') openShoppingMiniApp();
+          openModal(projectDemoModal);
+        });
+      });
+
+      document.getElementById('closeDemoModalBtn').addEventListener('click', () => {
+        closeModal(projectDemoModal);
+      });
+
+      // ---------------------------------------------------------
+      // 10. VISITOR MODALS, LOCALSTORAGE PROFILE & GUESTBOOK WALL
+      // ---------------------------------------------------------
+      const welcomeModal = document.getElementById('welcomeModal');
+      const profileModal = document.getElementById('profileModal');
+      const visitorForm = document.getElementById('visitorSignUpForm');
+      const profileContent = document.getElementById('profileContent');
+      const profileBadge = document.getElementById('profileBadge');
+      const navProfileLabel = document.getElementById('navProfileLabel');
+      const guestbookFeed = document.getElementById('guestbookFeed');
+      const guestbookCountBadge = document.getElementById('guestbookCountBadge');
+
+      const defaultGuestbookEntries = [
+        {
+          name: 'Aarav Sharma',
+          date: '2026-12-10',
+          message: 'Super clean dark mode UI and smooth animations! Keep building awesome web projects, Tanish.',
+        },
+        {
+          name: 'Priya Verma',
+          date: '2026-12-11',
+          message: 'Loved testing the interactive shopping cart and restaurant menu previews right inside the portfolio!',
+        },
+        {
+          name: 'Rohan Das',
+          date: '2026-12-12',
+          message: 'Great progress with HTML, CSS, JavaScript, and Python. Excited to see what you build next!',
+        },
+      ];
+
+      function escapeHTML(str) {
+        const div = document.createElement('div');
+        div.textContent = str;
+        return div.innerHTML;
+      }
+
+      function getInitials(name) {
+        return name
+          .split(' ')
+          .filter(Boolean)
+          .slice(0, 2)
+          .map((part) => part[0].toUpperCase())
+          .join('') || 'V';
+      }
+
+      function getSavedVisitor() {
+        try {
+          const raw = localStorage.getItem(STORAGE_VISITOR);
+          return raw ? JSON.parse(raw) : null;
+        } catch {
+          return null;
+        }
+      }
+
+      function getGuestbookEntries() {
+        try {
+          const raw = localStorage.getItem(STORAGE_GUESTBOOK);
+          return raw ? JSON.parse(raw) : defaultGuestbookEntries;
+        } catch {
+          return defaultGuestbookEntries;
+        }
+      }
+
+      function renderGuestbookWall() {
+        const entries = getGuestbookEntries();
+        guestbookCountBadge.textContent = `${entries.length} Note${entries.length === 1 ? '' : 's'}`;
+
+        guestbookFeed.innerHTML = entries.map((entry) => `
+          <div class="p-4 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white/80 dark:bg-slate-950/80 space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2.5">
+                <div class="w-8 h-8 rounded-xl bg-gradient-to-br from-cyan-400 to-indigo-500 text-slate-950 font-bold text-xs flex items-center justify-center">
+                  ${escapeHTML(getInitials(entry.name))}
+                </div>
+                <span class="font-bold text-sm text-slate-900 dark:text-white">${escapeHTML(entry.name)}</span>
+              </div>
+              <span class="text-xs font-mono text-slate-400">${escapeHTML(entry.date)}</span>
+            </div>
+            <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed pl-10">
+              "${escapeHTML(entry.message)}"
+            </p>
+          </div>
+        `).join('');
+      }
+
+      function syncProfileBadge() {
+        const visitor = getSavedVisitor();
+        if (visitor) {
+          profileBadge.classList.remove('hidden');
+          navProfileLabel.textContent = visitor.name.split(' ')[0];
+        } else {
+          profileBadge.classList.add('hidden');
+          navProfileLabel.textContent = 'My Profile';
+        }
+      }
+
+      function renderProfileModal() {
+        const visitor = getSavedVisitor();
+        if (!visitor) {
+          profileContent.innerHTML = `
+            <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 p-6 text-center space-y-4">
+              <div class="w-12 h-12 mx-auto rounded-2xl bg-slate-200 dark:bg-slate-800 text-slate-500 flex items-center justify-center text-xl">
+                <i class="fa-regular fa-user"></i>
+              </div>
+              <p class="text-sm font-semibold text-slate-800 dark:text-slate-200">No visitor profile saved yet.</p>
+              <p class="text-xs text-slate-500">Complete the Welcome ! sign-up form to save your visitor card locally.</p>
+              <button id="profileOpenSignUpBtn" type="button" class="w-full py-3 px-4 rounded-2xl text-sm font-bold text-slate-950 bg-gradient-to-r from-cyan-400 to-indigo-400">
+                Open Sign-Up Form
+              </button>
+            </div>
+          `;
+          document.getElementById('profileOpenSignUpBtn').addEventListener('click', () => {
+            closeModal(profileModal);
+            openModal(welcomeModal);
+          });
+          return;
+        }
+
+        profileContent.innerHTML = `
+          <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 p-5 space-y-4">
+            <div class="flex items-center gap-3.5 pb-3 border-b border-slate-200 dark:border-slate-800">
+              <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-cyan-400 to-indigo-500 text-slate-950 font-black text-lg flex items-center justify-center">
+                ${escapeHTML(getInitials(visitor.name))}
+              </div>
+              <div>
+                <h4 class="font-bold text-base text-slate-900 dark:text-white">${escapeHTML(visitor.name)}</h4>
+                <p class="text-xs font-mono text-cyan-600 dark:text-cyan-400">${escapeHTML(visitor.email)}</p>
+              </div>
+            </div>
+
+            <div class="flex items-center justify-between text-xs">
+              <span class="font-mono uppercase text-slate-400">Visit Date</span>
+              <span class="font-mono font-semibold text-slate-700 dark:text-slate-200">${escapeHTML(visitor.date)}</span>
+            </div>
+
+            <div>
+              <span class="block text-xs font-mono uppercase text-slate-400 mb-1.5">Saved Message</span>
+              <p class="text-sm text-slate-700 dark:text-slate-300 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-3">
+                "${escapeHTML(visitor.message)}"
+              </p>
+            </div>
+          </div>
+
+          <div class="mt-5 flex items-center gap-3">
+            <button id="editVisitorProfileBtn" type="button" class="flex-1 py-3 px-4 rounded-2xl text-xs font-bold text-cyan-700 dark:text-cyan-300 border border-cyan-500/40 bg-cyan-500/10 hover:bg-cyan-500/20">
+              <i class="fa-solid fa-pen mr-1.5"></i>Edit Profile
+            </button>
+            <button id="clearVisitorProfileBtn" type="button" class="flex-1 py-3 px-4 rounded-2xl text-xs font-bold text-rose-600 dark:text-rose-300 border border-rose-500/40 bg-rose-500/10 hover:bg-rose-500/20">
+              <i class="fa-solid fa-trash-can mr-1.5"></i>Clear Data
+            </button>
+          </div>
+        `;
+
+        document.getElementById('editVisitorProfileBtn').addEventListener('click', () => {
+          document.getElementById('visitorName').value = visitor.name || '';
+          document.getElementById('visitorEmail').value = visitor.email || '';
+          document.getElementById('visitorDate').value = visitor.date || '';
+          document.getElementById('visitorMessage').value = visitor.message || '';
+          closeModal(profileModal);
+          openModal(welcomeModal);
+        });
+
+        document.getElementById('clearVisitorProfileBtn').addEventListener('click', () => {
+          localStorage.removeItem(STORAGE_VISITOR);
+          syncProfileBadge();
+          renderProfileModal();
+          showToast('Saved visitor profile removed.');
+        });
+      }
+
+      // Set today's date as default
+      const visitorDateInput = document.getElementById('visitorDate');
+      if (visitorDateInput) {
+        visitorDateInput.value = new Date().toISOString().split('T')[0];
+      }
+
+      visitorForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const visitorData = {
+          name: document.getElementById('visitorName').value.trim(),
+          email: document.getElementById('visitorEmail').value.trim(),
+          date: document.getElementById('visitorDate').value,
+          message: document.getElementById('visitorMessage').value.trim(),
+        };
+
+        localStorage.setItem(STORAGE_VISITOR, JSON.stringify(visitorData));
+        sessionStorage.setItem(SESSION_WELCOME, 'true');
+
+        if (document.getElementById('postToGuestbookCheck').checked) {
+          const currentEntries = getGuestbookEntries();
+          currentEntries.unshift({
+            name: visitorData.name,
+            date: visitorData.date,
+            message: visitorData.message,
+          });
+          localStorage.setItem(STORAGE_GUESTBOOK, JSON.stringify(currentEntries.slice(0, 20)));
+          renderGuestbookWall();
+        }
+
+        syncProfileBadge();
+        closeModal(welcomeModal);
+        renderProfileModal();
+        openModal(profileModal);
+        showToast(`Welcome, ${visitorData.name}! Your profile is saved.`);
+      });
+
+      // Modal Helpers & Triggers
+      let toastTimeout = null;
+      function showToast(msg) {
+        const toast = document.getElementById('toastMessage');
+        document.getElementById('toastText').textContent = msg;
+        toast.classList.remove('translate-y-24', 'opacity-0', 'pointer-events-none');
+        clearTimeout(toastTimeout);
+        toastTimeout = setTimeout(() => {
+          toast.classList.add('translate-y-24', 'opacity-0', 'pointer-events-none');
+        }, 3500);
+      }
+
+      function openModal(el) {
+        el.classList.remove('hidden');
+        el.classList.add('flex');
+      }
+
+      function closeModal(el) {
+        el.classList.add('hidden');
+        el.classList.remove('flex');
+      }
+
+      function dismissWelcome() {
+        sessionStorage.setItem(SESSION_WELCOME, 'true');
+        closeModal(welcomeModal);
+      }
+
+      document.getElementById('closeWelcomeModalBtn').addEventListener('click', dismissWelcome);
+      document.getElementById('skipWelcomeBtn').addEventListener('click', dismissWelcome);
+
+      ['openWelcomeNavBtn', 'openWelcomeMobileBtn', 'heroConnectBtn', 'guestbookSignBtn'].forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) {
+          el.addEventListener('click', () => {
+            document.getElementById('mobileMenu').classList.add('hidden');
+            openModal(welcomeModal);
+          });
+        }
+      });
+
+      document.getElementById('openProfileNavBtn').addEventListener('click', () => {
+        renderProfileModal();
+        openModal(profileModal);
+      });
+
+      document.getElementById('closeProfileModalBtn').addEventListener('click', () => {
+        closeModal(profileModal);
+      });
+
+      // Mobile menu toggle
+      const mobileMenu = document.getElementById('mobileMenu');
+      document.getElementById('mobileMenuToggle').addEventListener('click', () => {
+        mobileMenu.classList.toggle('hidden');
+      });
+      document.querySelectorAll('.mobile-link').forEach((link) => {
+        link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+      });
+
+      // Backdrop & Escape key closing
+      [welcomeModal, profileModal, projectDemoModal].forEach((modal) => {
+        modal.addEventListener('click', (e) => {
+          if (e.target === modal) {
+            if (modal === welcomeModal) dismissWelcome();
+            else closeModal(modal);
+          }
+        });
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          dismissWelcome();
+          closeModal(profileModal);
+          closeModal(projectDemoModal);
+        }
+      });
+
+      // Initial Boot
+      syncProfileBadge();
+      renderGuestbookWall();
+
+      if (!getSavedVisitor() && sessionStorage.getItem(SESSION_WELCOME) !== 'true') {
+        setTimeout(() => openModal(welcomeModal), 750);
+      }
     });
-});
-
-</script>
-
+  </script>
 </body>
 </html>
